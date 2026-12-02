@@ -1,0 +1,121 @@
+/* Site-wide fixes on top of the compiled Tailwind build (index-BzGZf_mf.css).
+   New classes live here because the compiled CSS only has the classes the original build used. */
+
+/* Phone menu (the compiled nav hides its links below lg). */
+.m-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+  cursor: pointer;
+}
+.m-menu-bars,
+.m-menu-bars::before,
+.m-menu-bars::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  position: relative;
+  transition: transform 0.2s, background 0.2s;
+}
+.m-menu-bars::before,
+.m-menu-bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+.m-menu-bars::before { top: -6px; }
+.m-menu-bars::after { top: 6px; }
+.m-menu-bars.is-open { background: transparent; }
+.m-menu-bars.is-open::before { transform: translateY(6px) rotate(45deg); }
+.m-menu-bars.is-open::after { transform: translateY(-6px) rotate(-45deg); }
+
+.m-menu-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(2rem + 80px);
+  bottom: 0;
+  overflow-y: auto;
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  z-index: 70;
+}
+.m-menu-link,
+.m-menu-sub {
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+}
+.m-menu-sub {
+  color: #d1d5db;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 11px 0 11px 12px;
+}
+.m-menu-head {
+  margin: 18px 0 2px;
+  color: #6b7280;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.m-menu-call {
+  margin-top: 24px;
+  background: #dc2626;
+  color: #fff;
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 16px;
+  text-decoration: none;
+}
+html.m-menu-open,
+html.m-menu-open body { overflow: hidden; }
+
+@media (min-width: 1024px) {
+  .m-menu-toggle,
+  .m-menu-panel { display: none; }
+}
+
+/* Phone widths: keep the logo, CALL NOW and the menu button on one line. */
+@media (max-width: 639px) {
+  nav .gap-8 { gap: 0.5rem; }
+  nav a[href^="tel:"].px-8 { padding-left: 1rem; padding-right: 1rem; }
+  nav img.h-16 { height: 3rem; }
+}
+
+/* Long words in the hero headline must not run off a phone screen. */
+#home h1,
+main h1 {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+/* Decorative glows, the spinning saw and the photo slider stick out past the right edge on a
+   phone, which made mobile browsers widen the page (and pushed the menu button off screen). */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* The compiled hero sets font-size: clamp(3.5rem, 10vw, 9rem) inline; 56px is too wide for
+   "YOUR PROPERTY." on a phone, so the last line was cut off. */
+#home h1 {
+  font-size: clamp(2.4rem, 12vw, 9rem) !important;
+}

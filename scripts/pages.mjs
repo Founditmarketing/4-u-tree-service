@@ -5,26 +5,40 @@ const svc = (name, blurb) => ({
   title: `${name} in Fort Payne, AL | 4-U Tree Service LLC`,
   description: `${blurb} 4-U Tree Service LLC is licensed and insured in Fort Payne, AL, serving DeKalb, Jackson and Cherokee counties. Call 256-996-4740.`,
 });
+// One page per town in public/assets/areas-v1.js (same order).
+const town = (path, name, extra) => ({
+  title: `Tree Service in ${name} | 4-U Tree Service LLC`,
+  description: extra,
+  stylesheet: '/assets/scottsboro-v1.css',
+  business: {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: '4-U Tree Service LLC',
+    url: SITE + '/',
+    telephone: '256-996-4740',
+    address: { '@type': 'PostalAddress', streetAddress: '508 Glenn Blvd', addressLocality: 'Fort Payne', addressRegion: 'AL' },
+    areaServed: { '@type': 'City', name },
+  },
+  path,
+});
+export const areaList = [
+  town('/tree-service-scottsboro-al', 'Scottsboro, AL', 'Tree removal, trimming, stump grinding, storm relief and land clearing in Scottsboro. Call the licensed and insured Fort Payne crew at 256-996-4740 for a free estimate.'),
+  town('/tree-service-mentone-al', 'Mentone, AL', 'Tree removal, trimming and storm cleanup on Lookout Mountain in Mentone. Licensed and insured crew from Fort Payne. Call 256-996-4740 for a free estimate.'),
+  town('/tree-service-rainsville-al', 'Rainsville, AL', 'Tree removal, stump grinding, land clearing and bush hogging in Rainsville and on Sand Mountain. Licensed and insured. Call 256-996-4740 for a free estimate.'),
+  town('/tree-service-collinsville-al', 'Collinsville, AL', 'Tree removal, trimming, stump grinding and land clearing in Collinsville, AL. Licensed and insured crew from Fort Payne. Call 256-996-4740 for a free estimate.'),
+  town('/tree-service-leesburg-al', 'Leesburg, AL', 'Tree removal and trimming for homes and lake lots around Leesburg and Weiss Lake. Licensed and insured crew from Fort Payne. Call 256-996-4740.'),
+  town('/tree-service-gurley-al', 'Gurley, AL', 'Tree removal, crane removals, storm cleanup and land clearing in Gurley, AL. Licensed and insured crew from Fort Payne. Call 256-996-4740 for a free estimate.'),
+  town('/tree-service-trenton-ga', 'Trenton, GA', 'Tree removal, trimming and storm cleanup in Trenton and Dade County, GA, from the licensed and insured 4-U Tree Service crew. Call 256-996-4740.'),
+  town('/tree-service-huntsville-al', 'Huntsville, AL', 'Big tree removals, crane work and land clearing in south and east Huntsville from a licensed and insured Fort Payne crew. Call 256-996-4740.'),
+];
+const areaPages = Object.fromEntries(areaList.map(({ path, ...meta }) => [path, meta]));
 export const pages = {
   '/': {
     title: '4-U Tree Service LLC | Professional Tree Care in Northeast Alabama',
     description: 'Licensed & insured tree service in Fort Payne, AL. Expert tree removal, trimming, emergency services & stump grinding throughout DeKalb, Jackson & Cherokee counties. Call 256-996-4740.',
   },
   '/services/tree-work': svc('Tree Removal & Trimming', 'Expert removal and precision trimming for trees of any size, from hazardous tree identification to stump grinding.'),
-  '/tree-service-scottsboro-al': {
-    title: 'Tree Service in Scottsboro, AL | 4-U Tree Service LLC',
-    description: 'Tree removal, trimming, stump grinding, storm relief and land clearing in Scottsboro. Call the licensed and insured Fort Payne crew at 256-996-4740 for a free estimate.',
-    stylesheet: '/assets/scottsboro-v1.css',
-    business: {
-      '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
-      name: '4-U Tree Service LLC',
-      url: SITE + '/',
-      telephone: '256-996-4740',
-      address: { '@type': 'PostalAddress', addressLocality: 'Fort Payne', addressRegion: 'AL' },
-      areaServed: { '@type': 'City', name: 'Scottsboro, AL' },
-    },
-  },
+  ...areaPages,
   '/services/land-clearing': svc('Land Clearing', 'Large scale vegetation management and site preparation.'),
   '/services/bush-hogging': svc('Bush Hogging', 'Brush and pasture maintenance for large properties, fields and right-of-ways.'),
   '/services/pressure-washing': svc('Pressure Washing', 'Surface restoration for driveways, siding and decks: mold, mildew and grime removed.'),

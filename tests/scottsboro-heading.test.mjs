@@ -8,7 +8,7 @@ const pw = process.env.PLAYWRIGHT
   ? pathToFileURL(path.join(process.env.PLAYWRIGHT, 'index.mjs')).href : 'playwright';
 const { chromium } = await import(pw);
 const pub = fileURLToPath(new URL('../public/', import.meta.url));
-const route = '/tree-service-scottsboro-al';
+const route = process.env.ROUTE || '/tree-service-scottsboro-al';
 const viewports = [[320, 568], [360, 640], [375, 667], [390, 844], [414, 896],
   [480, 844], [639, 844], [640, 844], [767, 900], [768, 900], [820, 900],
   [844, 390], [1024, 768], [1280, 720], [1440, 900]];
@@ -77,7 +77,7 @@ before(async () => {
       for (const [width, height] of viewports) {
         await page.setViewportSize({ width, height });
         const sample = await page.evaluate(measureText);
-        assert.equal(sample.title, 'Tree Service in Scottsboro');
+        assert.match(sample.title, /^Tree Service in /);
         samples.push({ size: width + 'x' + height, state, ...sample });
       }
     }
