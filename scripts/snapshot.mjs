@@ -50,6 +50,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 page.setDefaultTimeout(120_000);
 // The quote-form script only wires up forms in the browser; keep it out of the snapshot.
 await page.route('**/lead-form-v*.js', (r) => r.abort());
+await page.route('**/tracking-v*.js', (r) => r.abort());
 let failed = 0;
 for (const route of routes) {
   const meta = pages[route];
