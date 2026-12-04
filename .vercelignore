@@ -1,0 +1,4 @@
+.env.local
+.env*
+public/gen-*.png
+public/gen-*.webp
