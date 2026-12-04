@@ -65,7 +65,9 @@ for (const route of routes) {
     const url = SITE + (route === '/' ? '/' : route);
     const t = esc(meta.title), d = esc(meta.description);
     let out = routeShell(meta)
-      .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>\n    <link rel="canonical" href="${url}" />`)
+      .replace(/<title>[^<]*<\/title>/, meta.noindex
+        ? `<title>${t}</title>\n    <meta name="robots" content="noindex" />`
+        : `<title>${t}</title>\n    <link rel="canonical" href="${url}" />`)
       .replace(/(<meta name="title" content=")[^"]*/, `$1${t}`)
       .replace(/(<meta name="description" content=")[^"]*/, `$1${d}`)
       .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
@@ -78,7 +80,9 @@ for (const route of routes) {
       const json = JSON.stringify(meta.business).replace(/</g, '\\u003c');
       out = out.replace('  </head>', `    <script type="application/ld+json">${json}</script>\n  </head>`);
     }
-    const file = route === '/' ? path.join(pub, 'index.html') : path.join(pub, route.slice(1), 'index.html');
+    // meta.file: a fixed output name (the moved page is public/404.html)
+    const file = meta.file ? path.join(pub, meta.file)
+      : route === '/' ? path.join(pub, 'index.html') : path.join(pub, route.slice(1), 'index.html');
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, out);
     console.log(route, out.length);

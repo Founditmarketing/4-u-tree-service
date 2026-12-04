@@ -16,11 +16,13 @@ const town = (path, name, extra) => ({
     name: '4-U Tree Service LLC',
     url: SITE + '/',
     telephone: '256-996-4740',
-    address: { '@type': 'PostalAddress', streetAddress: '508 Glenn Blvd', addressLocality: 'Fort Payne', addressRegion: 'AL' },
+    address: { '@type': 'PostalAddress', streetAddress: '508 Glenn Blvd SW', addressLocality: 'Fort Payne', addressRegion: 'AL', postalCode: '35967' },
     areaServed: { '@type': 'City', name },
   },
   path,
 });
+// Home page schema (go kit 05-website.md change 11); the two new service pages carry it too.
+const homeBusiness = {"@context":"https://schema.org","@type":"LocalBusiness","name":"4-U Tree Service LLC","url":"https://www.4utreeservicellc.com/","telephone":"+1-256-996-4740","email":"4utreeservicellc@gmail.com","address":{"@type":"PostalAddress","streetAddress":"508 Glenn Blvd SW","addressLocality":"Fort Payne","addressRegion":"AL","postalCode":"35967","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":34.4349617,"longitude":-85.7380663},"areaServed":["Fort Payne, AL","Rainsville, AL","Mentone, AL","Collinsville, AL","Scottsboro, AL","Leesburg, AL","Gurley, AL","Huntsville, AL","Trenton, GA"],"sameAs":["https://www.facebook.com/4UTREESERVICE","https://maps.google.com/?cid=2893779262174461435"]};
 export const areaList = [
   town('/tree-service-scottsboro-al', 'Scottsboro, AL', 'Tree removal, trimming, stump grinding, storm relief and land clearing in Scottsboro. Call the licensed and insured Fort Payne crew at 256-996-4740 for a free estimate.'),
   town('/tree-service-mentone-al', 'Mentone, AL', 'Tree removal, trimming and storm cleanup on Lookout Mountain in Mentone. Licensed and insured crew from Fort Payne. Call 256-996-4740 for a free estimate.'),
@@ -33,11 +35,29 @@ export const areaList = [
 ];
 const areaPages = Object.fromEntries(areaList.map(({ path, ...meta }) => [path, meta]));
 export const pages = {
+  // Unknown addresses (go kit change 13): saved as public/404.html, kept out of the sitemap.
+  '/404': {
+    title: 'Page moved | 4-U Tree Service LLC',
+    description: 'That page moved. 4-U Tree Service LLC, Fort Payne, AL. Call 256-996-4740.',
+    file: '404.html',
+    noindex: true,
+  },
   '/': {
     title: '4-U Tree Service LLC | Professional Tree Care in Northeast Alabama',
     description: 'Licensed & insured tree service in Fort Payne, AL. Expert tree removal, trimming, emergency services & stump grinding throughout DeKalb, Jackson & Cherokee counties. Call 256-996-4740.',
+    business: homeBusiness,
   },
   '/services/tree-work': svc('Tree Removal & Trimming', 'Expert removal and precision trimming for trees of any size, from hazardous tree identification to stump grinding.'),
+  '/services/crane-tree-removal': {
+    title: 'Crane Tree Removal in Fort Payne, AL | 4-U Tree Service',
+    description: 'Big trees over houses, taken down in sections with climbers, rigging, a bucket truck or a crane. Licensed and insured, Fort Payne. Call 256-996-4740.',
+    business: homeBusiness,
+  },
+  '/services/stump-grinding': {
+    title: 'Stump Grinding in Fort Payne, AL | 4-U Tree Service',
+    description: 'Stumps ground down below the grass so the yard is ready to mow. With a tree removal or by themselves. Fort Payne and NE Alabama. 256-996-4740.',
+    business: homeBusiness,
+  },
   ...areaPages,
   '/services/land-clearing': svc('Land Clearing', 'Large scale vegetation management and site preparation.'),
   '/services/bush-hogging': svc('Bush Hogging', 'Brush and pasture maintenance for large properties, fields and right-of-ways.'),

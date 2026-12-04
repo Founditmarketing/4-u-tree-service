@@ -3,5 +3,7 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/tree/services", "destination": "/services/tree-work", "permanent": true }
+  ]
 }
