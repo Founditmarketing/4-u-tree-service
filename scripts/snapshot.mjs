@@ -22,12 +22,20 @@ for (const route of routes) {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'public');
 const shell = fs.readFileSync(path.join(root, 'scripts', 'spa-shell.html'), 'utf8');
+const inlineSiteCss = fs.readFileSync(path.join(pub, 'assets', 'index-v7.css'), 'utf8');
 const pw = process.env.PLAYWRIGHT ? pathToFileURL(path.join(process.env.PLAYWRIGHT, 'index.mjs')).href : 'playwright';
 const { chromium } = await import(pw);
 
 function routeShell(meta) {
-  if (!meta?.stylesheet) return shell;
-  return shell.replace('  </head>', `    <link rel="stylesheet" href="${meta.stylesheet}" />\n  </head>`);
+  let out = shell.replace(
+    '<link rel="stylesheet" crossorigin href="/assets/index-v7.css" />',
+    `<style data-site-css="v7">${inlineSiteCss}</style>`,
+  );
+  if (meta?.stylesheet) {
+    const extraCss = fs.readFileSync(path.join(pub, meta.stylesheet.replace(/^\//, '')), 'utf8');
+    out = out.replace('  </head>', `    <style data-route-css="${meta.stylesheet}">${extraCss}</style>\n  </head>`);
+  }
+  return out;
 }
 
 const types = { '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };

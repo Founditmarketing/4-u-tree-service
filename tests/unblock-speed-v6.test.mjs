@@ -40,35 +40,35 @@ const staticHtml = (route) => {
   return fs.readFileSync(path.join(pub, file), 'utf8');
 };
 
-test('all 22 prerendered pages load v6 assets, non-blocking fonts, modulepreload, and no global treework4 preload', () => {
+test('all 22 prerendered pages load v7 assets, inlined CSS without @import, non-blocking fonts, modulepreload, and no global treework4 preload', () => {
   for (const route of Object.keys(pages)) {
     const html = staticHtml(route);
-    assert.ok(html.includes('href="/assets/index-v6.css"'), route + ' index-v6.css');
-    assert.ok(html.includes('src="/assets/index-v6.js"'), route + ' index-v6.js');
+    assert.ok(html.includes('<style data-site-css="v7">'), route + ' inlined v7 css');
+    assert.ok(html.includes('src="/assets/index-v7.js"'), route + ' index-v7.js');
     assert.ok(html.includes('rel="modulepreload" href="/assets/areas-v2.js"'), route + ' modulepreload');
     assert.ok(html.includes('rel="preconnect" href="https://fonts.gstatic.com"'), route + ' preconnect');
     assert.ok(html.includes('media="print" onload="this.media=\'all\'"'), route + ' async fonts');
     assert.ok(html.includes('<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?'), route + ' noscript fonts');
     assert.doesNotMatch(html, /rel="preload"[^>]*treework4\.webp/, route + ' no global treework4 preload');
-    assert.doesNotMatch(html, /index-v5\.js|index-BzGZf_mf\.css|site-v4\.css/, route + ' no old css/js tag');
+    assert.doesNotMatch(html, /src="[^"]*index-v[56]\.js"|href="[^"]*(?:index-BzGZf_mf|site-v4)\.css"/, route + ' no old css/js tag');
   }
 });
 
-test('index-v6.css has no @import and retains site-v4 overrides; rollback files stay intact', () => {
-  const css = fs.readFileSync(path.join(pub, 'assets/index-v6.css'), 'utf8');
-  assert.ok(!css.includes('@import'), 'no @import in index-v6.css');
+test('index-v7.css has no @import and retains site-v4 overrides; rollback files stay intact', () => {
+  const css = fs.readFileSync(path.join(pub, 'assets/index-v7.css'), 'utf8');
+  assert.ok(!css.includes('@import'), 'no @import in index-v7.css');
   for (const rule of ['.text-us', '.hero-saw', '.faq-head', '.m-menu-toggle']) {
     assert.ok(css.includes(rule), 'keeps ' + rule);
   }
   for (const keep of [
-    'assets/index-v5.js', 'assets/index-v4.js', 'assets/index-BzGZf_mf.css', 'assets/site-v4.css',
+    'assets/index-v6.js', 'assets/index-v5.js', 'assets/index-v4.js', 'assets/index-BzGZf_mf.css', 'assets/site-v4.css',
     'treework4.webp', 'team.webp', '4ulogo.webp',
-    'treework4-720.webp', 'team-720.webp', '4ulogo-260.webp',
+    'treework4-840.webp', 'team-840.webp', '4ulogo-260.webp',
   ]) {
     assert.ok(fs.existsSync(path.join(pub, keep)), 'exists: ' + keep);
   }
-  assert.ok(fs.statSync(path.join(pub, 'treework4-720.webp')).size < fs.statSync(path.join(pub, 'treework4.webp')).size);
-  assert.ok(fs.statSync(path.join(pub, 'team-720.webp')).size < fs.statSync(path.join(pub, 'team.webp')).size);
+  assert.ok(fs.statSync(path.join(pub, 'treework4-840.webp')).size < fs.statSync(path.join(pub, 'treework4.webp')).size);
+  assert.ok(fs.statSync(path.join(pub, 'team-840.webp')).size < fs.statSync(path.join(pub, 'team.webp')).size);
   assert.ok(fs.statSync(path.join(pub, '4ulogo-260.webp')).size < fs.statSync(path.join(pub, '4ulogo.webp')).size);
 });
 
@@ -93,7 +93,7 @@ test('390px mobile selects responsive real photos, loads webfonts, has zero over
       broken,
     };
   });
-  assert.match(res.heroSrc, /\/treework4-720\.webp$/);
+  assert.match(res.heroSrc, /\/treework4-840\.webp$/);
   assert.match(res.logoSrc, /\/4ulogo-260\.webp$/);
   assert.equal(res.overflow, 0);
   assert.equal(res.barlow, true);
