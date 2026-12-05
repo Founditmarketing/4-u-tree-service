@@ -72,6 +72,6 @@ export const pages = {
   },
   '/contact': {
     title: 'Contact 4-U Tree Service LLC | Free Estimate in Fort Payne, AL',
-    description: 'Request a free estimate from 4-U Tree Service LLC. Serving a 60-mile radius of Fort Payne, AL, including DeKalb, Jackson and Cherokee counties. Call 256-996-4740.',
+    description: 'Request a free estimate from 4-U Tree Service LLC in Fort Payne, AL, serving DeKalb, Jackson and Cherokee counties and Trenton, GA. Call 256-996-4740.',
   },
 };
