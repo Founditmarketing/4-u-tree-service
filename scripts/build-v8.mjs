@@ -60,7 +60,7 @@ js = patch(
     + ']})]})',
 );
 
-for (const bad of ['gen-', 'patios.webp', '—', 'MASTERING', '20+', '500+', 'Louisiana', 'Parish',
+for (const bad of ['gen-', 'patios.webp', '\u2014', 'MASTERING', '20+', '500+', 'Louisiana', 'Parish',
   'Southeast', '& Beyond', '000-0000', '4utree.com', '-mile radius', 'Northwest Georgia', 'h-[65vh]']) {
   if (js.includes(bad)) throw new Error('still in the bundle: ' + bad);
 }
