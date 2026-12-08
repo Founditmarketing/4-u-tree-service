@@ -1,0 +1,71 @@
+
+/* v5 (12/8/2026, money moves). Merged after site-v4.css into index-v8.css by scripts/build-v8.mjs. */
+
+/* Service and town pages: the hero grows to fit its words and the two buttons instead of a fixed 65vh box,
+   so nothing clips on a phone. Same 65vh look on wide screens. */
+.svc-hero {
+  min-height: 65vh;
+  padding-top: 4.5rem;
+  padding-bottom: 3rem;
+}
+
+/* Free estimate and call buttons in the service and town page hero: on the first phone screen. */
+.hero-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  max-width: 34rem;
+}
+@media (min-width: 640px) {
+  .hero-cta { flex-direction: row; }
+}
+.hero-cta a {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.25rem;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #fff;
+}
+.hero-cta .cta-est {
+  background: var(--color-brand-red);
+  box-shadow: 0 20px 40px -12px rgba(211, 47, 47, 0.45);
+}
+.hero-cta .cta-est:hover { filter: brightness(1.1); }
+.hero-cta .cta-call {
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(10, 10, 10, 0.35);
+}
+.hero-cta .cta-call:hover { border-color: var(--color-brand-red); }
+
+/* Home: links to the Google reviews under the stat row (go kit 05-website.md change 8, links only). */
+.review-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+.review-links a {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 2px solid var(--color-brand-red);
+  padding-bottom: 0.3rem;
+}
+.review-links a:hover { color: var(--color-brand-red); }
+/* Phones: room under the links so the hero's SCROLL cue (pinned 40px above the hero's bottom) sits below them. */
+@media (max-width: 1023px) {
+  .review-links { padding-bottom: 7.5rem; }
+}

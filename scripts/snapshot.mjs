@@ -22,14 +22,14 @@ for (const route of routes) {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'public');
 const shell = fs.readFileSync(path.join(root, 'scripts', 'spa-shell.html'), 'utf8');
-const inlineSiteCss = fs.readFileSync(path.join(pub, 'assets', 'index-v7.css'), 'utf8');
+const inlineSiteCss = fs.readFileSync(path.join(pub, 'assets', 'index-v8.css'), 'utf8');
 const pw = process.env.PLAYWRIGHT ? pathToFileURL(path.join(process.env.PLAYWRIGHT, 'index.mjs')).href : 'playwright';
 const { chromium } = await import(pw);
 
 function routeShell(meta) {
   let out = shell.replace(
-    '<link rel="stylesheet" crossorigin href="/assets/index-v7.css" />',
-    `<style data-site-css="v7">${inlineSiteCss}</style>`,
+    '<link rel="stylesheet" crossorigin href="/assets/index-v8.css" />',
+    `<style data-site-css="v8">${inlineSiteCss}</style>`,
   );
   if (meta?.stylesheet) {
     const extraCss = fs.readFileSync(path.join(pub, meta.stylesheet.replace(/^\//, '')), 'utf8');
