@@ -264,6 +264,7 @@ test('home service directory keeps labels off full-color photos and uses short r
         range.selectNodeContents(sp);
         const lines = new Set([...range.getClientRects()].filter((q) => q.width > 0.5).map((q) => Math.round(q.bottom / 4))).size;
         const image = a.querySelector('img');
+        const cardStyle = getComputedStyle(a);
         const labelBox = sp.getBoundingClientRect();
         const imageBox = image?.getBoundingClientRect();
         return {
@@ -272,6 +273,7 @@ test('home service directory keeps labels off full-color photos and uses short r
           lines,
           hasImg: !!a.querySelector('img'),
           compact: a.getBoundingClientRect().height <= 150,
+          evenBorder: cardStyle.borderInlineStart === cardStyle.borderInlineEnd && cardStyle.borderInlineStartWidth === '1px',
           offPhoto: !imageBox || labelBox.left >= imageBox.right || labelBox.top >= imageBox.bottom,
           fullColor: !image || (getComputedStyle(image).filter === 'none' && getComputedStyle(image).opacity === '1'),
         };
@@ -284,6 +286,7 @@ test('home service directory keeps labels off full-color photos and uses short r
       assert.ok(c.offPhoto && c.fullColor, `${width} ${c.href}: full-color photo beside its label`);
       assert.equal(c.lines, 1, `${width} ${c.href}: eyebrow "${c.eyebrow}" takes ${c.lines} lines`);
       assert.ok(c.hasImg || c.compact, `${width} ${c.href} has either a real photo or a short text row`);
+      if (!c.hasImg) assert.ok(c.evenBorder, `${width} ${c.href}: text row has the shared 1px card border on both sides`);
     }
     await ctx.close();
   }
