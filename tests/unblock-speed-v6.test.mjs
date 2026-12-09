@@ -41,12 +41,12 @@ const staticHtml = (route) => {
 };
 
 test('all 22 prerendered pages use the current stylesheet, non-blocking fonts and modulepreload without a global treework4 preload', () => {
-  const css = fs.readFileSync(path.join(pub, 'assets/index-v12.css'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'assets/index-v13.css'), 'utf8');
   for (const route of Object.keys(pages)) {
     const html = staticHtml(route);
-    assert.ok(html.includes(`<style data-site-css="v12">${css}</style>`), route + ' inlined v12 css');
-    assert.ok(html.includes('src="/assets/index-v11.js"'), route + ' index-v11.js');
-    assert.ok(html.includes('rel="modulepreload" href="/assets/areas-v3.js"'), route + ' modulepreload');
+    assert.ok(html.includes(`<style data-site-css="v13">${css}</style>`), route + ' inlined v13 css');
+    assert.ok(html.includes('src="/assets/index-v13.js"'), route + ' index-v13.js');
+    assert.ok(html.includes('rel="modulepreload" href="/assets/areas-v4.js"'), route + ' modulepreload');
     assert.ok(html.includes('rel="preconnect" href="https://fonts.gstatic.com"'), route + ' preconnect');
     assert.ok(html.includes('media="print" onload="this.media=\'all\'"'), route + ' async fonts');
     assert.ok(html.includes('<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?'), route + ' noscript fonts');
