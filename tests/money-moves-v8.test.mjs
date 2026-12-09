@@ -44,7 +44,10 @@ async function open(route, width, { leads, dpr = 1 } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: phone ? 844 : 900 }, hasTouch: phone, isMobile: phone, deviceScaleFactor: dpr });
   const page = await ctx.newPage();
   page.setDefaultTimeout(60_000);
-  await page.route(/googletagmanager|google-analytics|facebook\.net|google\.com\/maps/, (r) => r.abort());
+  await page.route(/googletagmanager|google-analytics|facebook\.net/, (r) => r.abort());
+  await page.route(/google\.com\/maps/, (r) => r.fulfill({
+    contentType: 'text/html', body: '<!doctype html><title>Local map fixture</title>',
+  }));
   // The form posts only to this local stand-in; nothing leaves the machine.
   await page.route('**/api/lead', async (r) => {
     leads?.push(JSON.parse(r.request().postData() || 'null'));
@@ -122,13 +125,13 @@ test('home: the two Google review links, links only, open in a new tab', async (
 test('the new hero button reaches /contact, and a test lead posts only to the local stand-in with the campaign', async () => {
   const leads = [];
   const { page, ctx } = await open('/tree-service-scottsboro-al?utm_source=google&utm_medium=cpc&utm_campaign=launch_test&gclid=launch_test_click', 390, { leads });
-  await page.locator('section .hero-cta a[href="/contact"]').click();
+  await page.locator('section .hero-cta a[href="/contact"]').tap();
   await page.waitForURL(base + '/contact');
   const form = page.locator('main form').first();
   await form.locator('input[type="text"]').first().fill('Launch Test - Ignore');
   await form.locator('input[type="tel"]').fill('2565550100');
   await form.locator('textarea').fill('test');
-  await form.locator('button').last().click();
+  await form.locator('button').last().tap();
   await page.waitForFunction(() => document.querySelector('[data-lead-status]')?.textContent.startsWith('Got it'));
   assert.equal(leads.length, 1);
   const sent = new URL(leads[0].page_url);
