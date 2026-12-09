@@ -135,7 +135,7 @@ test('must 1: home hero headline has no overflow-hidden wrappers clipping shadow
       return { clipping, lines, overflowX: document.documentElement.scrollWidth - innerWidth };
     });
     assert.deepEqual(r.clipping, [], `/${w}x${h}: #home h1 must not have overflow-clipping line/word wrappers`);
-    assert.equal(r.lines.length, 4, `/${w}x${h}: 4 headline lines`);
+    assert.deepEqual(r.lines.map(l => l.word), ['TREE REMOVAL', '& CRANE WORK.', 'FORT PAYNE, ALABAMA.'], `/${w}x${h}: complete headline and one unbroken location`);
     for (const l of r.lines) {
       assert.ok(l.left >= 0 && l.right <= l.w + 0.5, `/${w}x${h}: "${l.word}" fits viewport (${l.left}..${l.right} of ${l.w})`);
     }
@@ -252,7 +252,7 @@ test('should 2: decorative hairline never cuts across hero lead copy on any serv
   }
 });
 
-test('should 3: home service grid uses plain backdrop on photo-less cards and distinct single-line per-service eyebrows', async () => {
+test('home service directory keeps labels off full-color photos and uses short rows without photos', async () => {
   for (const width of [390, 1440]) {
     const { page, ctx } = await newViewport(width);
     await visit(page, '/', 800);
@@ -263,12 +263,17 @@ test('should 3: home service grid uses plain backdrop on photo-less cards and di
         const range = document.createRange();
         range.selectNodeContents(sp);
         const lines = new Set([...range.getClientRects()].filter((q) => q.width > 0.5).map((q) => Math.round(q.bottom / 4))).size;
+        const image = a.querySelector('img');
+        const labelBox = sp.getBoundingClientRect();
+        const imageBox = image?.getBoundingClientRect();
         return {
           href: a.getAttribute('href'),
           eyebrow: sp?.textContent?.trim(),
           lines,
           hasImg: !!a.querySelector('img'),
-          hasPlainBg: !!a.querySelector('.svc-plain-bg'),
+          compact: a.getBoundingClientRect().height <= 150,
+          offPhoto: !imageBox || labelBox.left >= imageBox.right || labelBox.top >= imageBox.bottom,
+          fullColor: !image || (getComputedStyle(image).filter === 'none' && getComputedStyle(image).opacity === '1'),
         };
       });
     });
@@ -276,9 +281,38 @@ test('should 3: home service grid uses plain backdrop on photo-less cards and di
     assert.equal(res.filter((c) => /4-U Specialized/i.test(c.eyebrow || '')).length, 0, `${width}: no generic 4-U Specialized eyebrow`);
     assert.equal(new Set(res.map((c) => c.eyebrow)).size, 8, `${width}: 8 distinct service eyebrows`);
     for (const c of res) {
+      assert.ok(c.offPhoto && c.fullColor, `${width} ${c.href}: full-color photo beside its label`);
       assert.equal(c.lines, 1, `${width} ${c.href}: eyebrow "${c.eyebrow}" takes ${c.lines} lines`);
-      assert.ok(c.hasImg || c.hasPlainBg, `${width} ${c.href} has either a real photo or .svc-plain-bg`);
+      assert.ok(c.hasImg || c.compact, `${width} ${c.href} has either a real photo or a short text row`);
     }
+    await ctx.close();
+  }
+});
+
+test('gallery opens on a job photo and every filter works from the single row', async () => {
+  for (const width of [390, 1440]) {
+    const { page, ctx } = await newViewport(width);
+    await visit(page, '/gallery');
+    const filters = page.locator('.gallery-filters button');
+    assert.equal(await filters.count(), 9);
+    const tops = await filters.evaluateAll(buttons => buttons.map(b => b.getBoundingClientRect().top));
+    assert.equal(new Set(tops).size, 1);
+    const firstPhoto = await page.locator('.masonry-grid img').first().boundingBox();
+    assert.ok(firstPhoto && firstPhoto.y + 120 <= (width === 390 ? 844 : 900));
+    for (const filter of await filters.all()) {
+      await filter.click();
+      assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+      assert.ok(await page.locator('.masonry-grid img').count() > 0);
+    }
+    const caption = page.locator('.job-photo button').first();
+    await caption.click();
+    const viewer = page.getByRole('dialog', { name: 'Job photo' });
+    await viewer.waitFor();
+    const picture = await viewer.locator('img').boundingBox();
+    const close = await viewer.getByRole('button', { name: 'Close photo' }).boundingBox();
+    assert.ok(close && picture && close.y + close.height <= picture.y);
+    await page.keyboard.press('Escape');
+    await viewer.waitFor({ state: 'detached' });
     await ctx.close();
   }
 });

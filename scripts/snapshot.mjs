@@ -22,14 +22,14 @@ for (const route of routes) {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pub = path.join(root, 'public');
 const shell = fs.readFileSync(path.join(root, 'scripts', 'spa-shell.html'), 'utf8');
-const inlineSiteCss = fs.readFileSync(path.join(pub, 'assets', 'index-v10.css'), 'utf8');
+const inlineSiteCss = fs.readFileSync(path.join(pub, 'assets', 'index-v11.css'), 'utf8');
 const pw = process.env.PLAYWRIGHT ? pathToFileURL(path.join(process.env.PLAYWRIGHT, 'index.mjs')).href : 'playwright';
 const { chromium } = await import(pw);
 
 function routeShell(meta) {
   let out = shell.replace(
-    '<link rel="stylesheet" crossorigin href="/assets/index-v10.css" />',
-    `<style data-site-css="v10">${inlineSiteCss}</style>`,
+    '<link rel="stylesheet" crossorigin href="/assets/index-v11.css" />',
+    `<style data-site-css="v11">${inlineSiteCss}</style>`,
   );
   if (meta?.stylesheet) {
     const extraCss = fs.readFileSync(path.join(pub, meta.stylesheet.replace(/^\//, '')), 'utf8');
@@ -56,6 +56,10 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const browser = await chromium.launch(process.env.CHROME_CHANNEL ? { channel: process.env.CHROME_CHANNEL } : {});
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 page.setDefaultTimeout(120_000);
+await page.route('https://**/*', request => {
+  const host = new URL(request.request().url()).hostname;
+  return ['fonts.googleapis.com', 'fonts.gstatic.com'].includes(host) ? request.continue() : request.abort();
+});
 // The quote-form script only wires up forms in the browser; keep it out of the snapshot.
 await page.route('**/lead-form-v*.js', (r) => r.abort());
 await page.route('**/tracking-v*.js', (r) => r.abort());

@@ -178,7 +178,7 @@ test('must 4: a tagged Tree Work visit keeps its campaign through GET A FREE EST
 test('must 5: at phone width the saw is not in the first paint and the headline shows at once; it comes in on a touch', async () => {
   sawRequests.length = 0;
   const { page, ctx } = await open('/', 390);
-  await page.waitForFunction(() => document.querySelectorAll('main h1 [aria-label]').length === 4);
+  await page.waitForSelector('main h1 [aria-label="FORT PAYNE, ALABAMA."]');
   const first = await page.evaluate(() => ({
     saw: [...document.querySelectorAll('img[src="/TheSaw.png"]')].map((i) => getComputedStyle(i.parentElement).display),
     hidden: [...document.querySelectorAll('main h1 [aria-label] > span')].filter((s) => getComputedStyle(s).opacity !== '1').length,
