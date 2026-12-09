@@ -1,0 +1,283 @@
+/* v6 (12/8/2026, looks fix). Merged after index-v8.css into index-v9.css by scripts/build-v9.mjs. */
+
+/* Class-wide rule: phone numbers, times, stat labels and buttons never wrap or clip on changed screens. */
+nav a[href^="tel:"],
+nav a[href^="sms:"],
+.hero-cta a,
+.stat-label,
+.stat-value,
+.review-links a {
+  white-space: nowrap;
+}
+
+/* Service and town pages: the photo starts at the very top of the page, behind the header, with a dark band
+   under the header so the logo and nav read cleanly. No hard photo edge through the header any more.
+   Higher specificity than scottsboro-v1.css so town pages keep the same header clearance. */
+.svc-page { padding-top: 0; }
+.svc-hero,
+div.svc-page > section.svc-hero:first-child {
+  min-height: calc(65vh + 5rem);
+  padding-top: 10.75rem;
+  padding-bottom: 3rem;
+  overflow: clip;
+}
+.svc-hero > div.absolute.inset-0.z-0 {
+  overflow: hidden;
+}
+
+/* Lift the job photos so daylight work is unmistakably the subject, while keeping a clean dark field
+   behind the header and left-side typography. */
+.svc-shade { background: rgba(0, 0, 0, 0.14); }
+.svc-scrim {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0, rgba(0, 0, 0, 0.74) 6.5rem, rgba(0, 0, 0, 0) 13.5rem),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.72) 38%, rgba(0, 0, 0, 0.22) 62%, rgba(0, 0, 0, 0) 82%);
+}
+.svc-bottom-fade {
+  background: linear-gradient(0deg, #050505 0%, rgba(5, 5, 5, 0.28) 16%, rgba(5, 5, 5, 0) 38%);
+}
+
+/* Heavy Equipment at wide widths: extend the left dark field slightly so red EQUIPMENT clears the bright Bobcat arm
+   while the white-and-red machine stays bright and crisp on the right. */
+.svc-id-heavy-equipment .svc-scrim {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0, rgba(0, 0, 0, 0.74) 6.5rem, rgba(0, 0, 0, 0) 13.5rem),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.78) 46%, rgba(0, 0, 0, 0.22) 68%, rgba(0, 0, 0, 0) 84%);
+}
+
+/* Phones: text runs full width, so keep clear readability over the sunlit photo without turning it murky. */
+@media (max-width: 767px) {
+  .svc-shade { background: rgba(0, 0, 0, 0.32); }
+  .svc-scrim,
+  .svc-id-heavy-equipment .svc-scrim {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0, rgba(0, 0, 0, 0.74) 6.5rem, rgba(0, 0, 0, 0) 12.5rem),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.08) 22%, rgba(0, 0, 0, 0.44) 48%, rgba(0, 0, 0, 0.5) 78%, rgba(0, 0, 0, 0.72) 100%);
+  }
+}
+
+.svc-hero h1 { text-shadow: 0 3px 22px rgba(0, 0, 0, 0.85); }
+.svc-hero h1 .text-brand-red,
+#home h1 .text-brand-red {
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.92), 0 0 18px rgba(0, 0, 0, 0.65), 0 0 24px rgba(211, 47, 47, 0.35);
+}
+@media (min-width: 1024px) {
+  .svc-hero,
+  div.svc-page > section.svc-hero:first-child {
+    min-height: calc(68vh + 5.75rem);
+  }
+}
+.svc-hero .svc-eyebrow {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+.svc-hero .svc-lead {
+  color: #f0f0f0;
+  text-wrap: pretty;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+}
+.svc-hero .hero-cta .cta-call {
+  background: rgba(10, 10, 10, 0.58);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+@media (max-width: 639px) {
+  .svc-hero .svc-eyebrow {
+    letter-spacing: 0.24em;
+    font-size: 11px;
+  }
+}
+
+/* Photo framing per service so the real work and equipment show clearly without fighting the type. */
+.svc-hero img[src="/driveways.webp"] { object-position: 50% 60%; }
+.svc-hero img[src="/2472.webp"] { object-position: 62% 52%; }
+.svc-hero img[src="/treework.webp"] { object-position: 58% 42%; }
+.svc-hero img[src="/treework4.webp"] { object-position: 52% 48%; }
+.svc-hero img[src="/treework2.webp"] { object-position: 55% 58%; }
+.svc-hero img[src="/landclearing-opt.webp"] { object-position: 40% 55%; }
+@media (max-width: 767px) {
+  /* Heavy Equipment on a phone: frame the brush/grapple side so the bright Bobcat sits off the type. */
+  .svc-hero img[src="/services6.webp"] { object-position: 10% 50%; }
+  .svc-hero img[src="/2472.webp"] { object-position: 55% 48%; }
+  .svc-hero img[src="/driveways.webp"] { object-position: 48% 58%; }
+}
+
+/* Pages with no job photo yet (bush hogging, pressure washing): a hero built to stand without one. */
+.svc-hero--plain .svc-shade { background: transparent; }
+.svc-hero--plain .svc-bottom-fade { background: transparent; }
+.svc-plain-bg {
+  background:
+    radial-gradient(58% 68% at 88% 38%, rgba(211, 47, 47, 0.3), rgba(211, 47, 47, 0) 70%),
+    radial-gradient(42% 52% at 8% 95%, rgba(211, 47, 47, 0.14), rgba(211, 47, 47, 0) 70%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.055) 0 2px, rgba(255, 255, 255, 0) 2px 22px),
+    #0e0e0e;
+}
+.svc-plain-card { display: none; }
+@media (min-width: 1280px) {
+  .svc-plain-card {
+    display: block;
+    position: absolute;
+    z-index: 30;
+    right: max(1.5rem, calc((100% - 80rem) / 2 + 1.5rem));
+    top: calc(50% + 3.25rem);
+    transform: translateY(-50%);
+    width: 24rem;
+    padding: 2rem 2rem 1.5rem;
+    background: rgba(14, 14, 14, 0.9);
+    border: 1px solid #2a2a2a;
+    border-top: 3px solid var(--color-brand-red);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  }
+  .svc-plain-card .svc-plain-k {
+    display: block;
+    margin-bottom: 1.25rem;
+    color: var(--color-brand-red);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .svc-plain-card ul { list-style: none; margin: 0; padding: 0; }
+  .svc-plain-card li {
+    position: relative;
+    padding: 0.85rem 0 0.85rem 1.5rem;
+    border-top: 1px solid #1f1f1f;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .svc-plain-card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-top: -0.275rem;
+    background: var(--color-brand-red);
+  }
+  /* Wide screens: the headline takes two lines beside the list card instead of running under it. */
+  .svc-hero--plain h1 { max-width: 46rem; }
+}
+
+/* Home hero: prevent overflow-hidden scroll-container bug that leaked an un-shaded shingle strip,
+   lift the climber photo into crisp daylight, fit CTAs + stats + review links cleanly on desktop 1440x900,
+   and dial back the spinning saw into a subtle atmospheric watermark instead of a clipped red blob. */
+#home {
+  overflow: clip !important;
+  padding-top: 8.75rem;
+  padding-bottom: 3rem;
+}
+#home > div.absolute.inset-0.z-0 {
+  overflow: hidden;
+}
+.home-hero-img {
+  object-position: 54% 44%;
+}
+.home-bottom-fade {
+  background: linear-gradient(0deg, #050505 0%, rgba(5, 5, 5, 0.45) 14%, rgba(5, 5, 5, 0) 32%);
+}
+.home-scrim {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0, rgba(0, 0, 0, 0.65) 6.5rem, rgba(0, 0, 0, 0) 13rem),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.68) 36%, rgba(0, 0, 0, 0.14) 56%, rgba(0, 0, 0, 0) 70%);
+}
+@media (max-width: 767px) {
+  .home-hero-img {
+    object-position: 54% 46%;
+  }
+  .home-scrim {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.94) 0, rgba(0, 0, 0, 0.8) 8.5rem, rgba(0, 0, 0, 0.48) 11.5rem, rgba(0, 0, 0, 0) 15.5rem),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.14) 24%, rgba(0, 0, 0, 0.42) 50%, rgba(0, 0, 0, 0.48) 78%, rgba(0, 0, 0, 0.72) 100%);
+  }
+}
+
+#home .hero-eyebrow-row { margin-bottom: 1.25rem; }
+#home .hero-eyebrow {
+  white-space: nowrap;
+  color: #f03e3e;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 0, 0, 0.8);
+}
+#home h1 {
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.85);
+}
+.home-hero-lead {
+  text-wrap: pretty;
+  color: #f0f0f0;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.92);
+}
+.hero-dim {
+  opacity: 0.88;
+}
+.stat-label {
+  color: #d4d4d4;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+}
+#home a[href="tel:256-996-4740"].border {
+  background: rgba(10, 10, 10, 0.56);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+/* Phones: one clean full-size eyebrow line with its red dash, crisp spacing. */
+@media (max-width: 639px) {
+  #home .hero-eyebrow-row { gap: 0.75rem; margin-bottom: 1.25rem; }
+  #home .hero-eyebrow-row > span:first-child { width: 22px !important; flex-shrink: 0; }
+  #home .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+  #home h1 { margin-bottom: 1.75rem; }
+  #home .home-hero-lead { margin-bottom: 2rem; }
+}
+
+/* Desktop (1440x900): tighten vertical rhythm so headline, subline, CTAs, stats and review links
+   all land cleanly on the first screen beside the sunlit climber photo (no black void below). */
+@media (min-width: 768px) {
+  #home {
+    padding-top: 9.25rem;
+    padding-bottom: 2.25rem;
+    min-height: min(100vh, 900px);
+  }
+  #home .hero-eyebrow-row { margin-bottom: 1rem; }
+  #home h1 {
+    font-size: clamp(3rem, 5.4vw, 4.9rem) !important;
+    margin-bottom: 1.25rem;
+  }
+  #home .home-hero-lead {
+    margin-bottom: 1.5rem;
+    max-width: 36rem;
+  }
+  #home button.corner-cut,
+  #home a[href="tel:256-996-4740"].border {
+    padding-top: 1.05rem;
+    padding-bottom: 1.05rem;
+    padding-left: 2.25rem;
+    padding-right: 2.25rem;
+  }
+  #home .mt-12.flex.flex-wrap {
+    margin-top: 1.75rem;
+    padding-bottom: 0;
+    gap: 2.5rem;
+  }
+  #home .review-links {
+    margin-top: 1rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
+/* Subtle saw watermark instead of an opaque clipped red blob fighting the photo.
+   Display remains visible on desktop (and on phone after touch) so all existing saw tests hold. */
+.hero-saw {
+  width: 420px !important;
+  height: 420px !important;
+  opacity: 0.08 !important;
+}
+
+/* The SCROLL cue is dropped: on phones it needed a dead gap, on wide screens it floated beside the links. */
+.hero-scroll { display: none !important; }
+@media (max-width: 1023px) {
+  .review-links { padding-bottom: 0.5rem; }
+}

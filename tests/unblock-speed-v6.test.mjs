@@ -40,17 +40,17 @@ const staticHtml = (route) => {
   return fs.readFileSync(path.join(pub, file), 'utf8');
 };
 
-test('all 22 prerendered pages load v8 assets (v7 + the 12/8/2026 money moves), inlined CSS without @import, non-blocking fonts, modulepreload, and no global treework4 preload', () => {
+test('all 22 prerendered pages load v9 assets (v8 money moves + the 12/8/2026 looks fix), inlined CSS without @import, non-blocking fonts, modulepreload, and no global treework4 preload', () => {
   for (const route of Object.keys(pages)) {
     const html = staticHtml(route);
-    assert.ok(html.includes('<style data-site-css="v8">'), route + ' inlined v8 css');
-    assert.ok(html.includes('src="/assets/index-v8.js"'), route + ' index-v8.js');
+    assert.ok(html.includes('<style data-site-css="v9">'), route + ' inlined v9 css');
+    assert.ok(html.includes('src="/assets/index-v9.js"'), route + ' index-v9.js');
     assert.ok(html.includes('rel="modulepreload" href="/assets/areas-v2.js"'), route + ' modulepreload');
     assert.ok(html.includes('rel="preconnect" href="https://fonts.gstatic.com"'), route + ' preconnect');
     assert.ok(html.includes('media="print" onload="this.media=\'all\'"'), route + ' async fonts');
     assert.ok(html.includes('<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?'), route + ' noscript fonts');
     assert.doesNotMatch(html, /rel="preload"[^>]*treework4\.webp/, route + ' no global treework4 preload');
-    assert.doesNotMatch(html, /src="[^"]*index-v[567]\.js"|href="[^"]*(?:index-BzGZf_mf|site-v4)\.css"/, route + ' no old css/js tag');
+    assert.doesNotMatch(html, /src="[^"]*index-v[5678]\.js"|href="[^"]*(?:index-BzGZf_mf|site-v4)\.css"/, route + ' no old css/js tag');
   }
 });
 
@@ -61,7 +61,7 @@ test('index-v7.css has no @import and retains site-v4 overrides; rollback files 
     assert.ok(css.includes(rule), 'keeps ' + rule);
   }
   for (const keep of [
-    'assets/index-v7.js', 'assets/index-v7.css', 'assets/index-v6.js', 'assets/index-v5.js', 'assets/index-v4.js', 'assets/index-BzGZf_mf.css', 'assets/site-v4.css',
+    'assets/index-v8.js', 'assets/index-v8.css', 'assets/site-v5.css', 'assets/index-v7.js', 'assets/index-v7.css', 'assets/index-v6.js', 'assets/index-v5.js', 'assets/index-v4.js', 'assets/index-BzGZf_mf.css', 'assets/site-v4.css',
     'treework4.webp', 'team.webp', '4ulogo.webp',
     'treework4-840.webp', 'team-840.webp', '4ulogo-260.webp',
   ]) {
