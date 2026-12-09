@@ -1,0 +1,44 @@
+/* v7 (12/8/2026, looks fix-1). Merged after index-v9.css into index-v10.css by scripts/build-v10.mjs. */
+
+/* Must 1: never clip #home h1 headline shadows or italic overhang inside line/word reveal wrappers.
+   Replace the heavy stacked dark halo with a crisp legibility shadow and a smoother upper scrim on phones
+   so "& CRANE WORK." and "TREE REMOVAL." read cleanly over the sky with zero dark rectangular boxes. */
+#home h1 .overflow-hidden {
+  overflow: visible;
+}
+#home h1 {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+#home h1 .text-brand-red {
+  color: #ef3b3b;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78), 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+@media (max-width: 767px) {
+  .home-scrim {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.94) 0, rgba(0, 0, 0, 0.8) 9rem, rgba(0, 0, 0, 0.56) 15.5rem, rgba(0, 0, 0, 0.24) 21.5rem, rgba(0, 0, 0, 0) 27rem),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.1) 24%, rgba(0, 0, 0, 0.36) 52%, rgba(0, 0, 0, 0.48) 78%, rgba(0, 0, 0, 0.72) 100%);
+  }
+}
+
+/* Class sweep: on narrow phones (360-390px), "PERFORMANCE." in #why h2 was wider than the container
+   and had its right edge sliced by the old overflow-hidden wrapper. Scale cleanly so it fits inside the gutters. */
+@media (max-width: 767px) {
+  #why h2 {
+    font-size: clamp(2.5rem, 13vw, 3.75rem);
+  }
+}
+
+/* Should 2: decorative hairline inside service/town heroes crossed .svc-lead after moving pt-24 into .svc-hero. */
+.svc-hero > .svc-hairline-wrap {
+  display: none;
+}
+
+/* Should 3: photo-less service cards (Bush Hogging, Pressure Washing) carry the same subtle diagonal texture
+   as their plain heroes until owner photos arrive (waiting.md), and card eyebrows stay on one crisp line. */
+.svc-card-plain {
+  opacity: 1;
+}
+#services a[href^="/services/"] span.text-brand-red {
+  letter-spacing: 0.16em;
+}
