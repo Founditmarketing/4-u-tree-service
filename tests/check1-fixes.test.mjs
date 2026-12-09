@@ -42,7 +42,10 @@ async function open(route, width, { leads } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: width < 768 ? 844 : 900 }, hasTouch: width < 768 });
   const page = await ctx.newPage();
   page.setDefaultTimeout(60_000);
-  await page.route(/googletagmanager|google-analytics|facebook\.net|google\.com\/maps/, (r) => r.abort());
+  await page.route(/googletagmanager|google-analytics|facebook\.net/, (r) => r.abort());
+  await page.route(/google\.com\/maps/, (r) => r.fulfill({
+    contentType: 'text/html', body: '<!doctype html><title>Local map fixture</title>',
+  }));
   await page.route('**/api/lead', async (r) => {
     leads?.push(JSON.parse(r.request().postData() || 'null'));
     await r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
@@ -141,13 +144,13 @@ test('must 4: every page loads the campaign-keeping form and the tracker with cl
 test('must 4: a tagged Tree Work visit keeps its campaign through GET A FREE ESTIMATE; text, call and lead events fire', async () => {
   const leads = [];
   const { page, ctx } = await open('/services/tree-work?utm_source=google&utm_medium=cpc&utm_campaign=launch_test&gclid=launch_test_click', 390, { leads });
-  await page.locator('main a[href="/contact"].corner-cut').first().click();
+  await page.locator('main a[href="/contact"].corner-cut').first().tap();
   await page.waitForURL(base + '/contact');
   const form = page.locator('main form').first();
   await form.locator('input[type="text"]').first().fill('Launch Test - Ignore');
   await form.locator('input[type="tel"]').fill('2565550100');
   await form.locator('textarea').fill('test');
-  await form.locator('button').last().click();
+  await form.locator('button').last().tap();
   await page.waitForFunction(() => document.querySelector('[data-lead-status]')?.textContent.startsWith('Got it'));
   assert.equal(leads.length, 1);
   const sent = new URL(leads[0].page_url);
@@ -157,7 +160,7 @@ test('must 4: a tagged Tree Work visit keeps its campaign through GET A FREE EST
   assert.match(leads[0].meta_event_id, /^lead-\d+-/);
   // TEXT US and a call tap, without leaving the page
   await page.evaluate(() => document.addEventListener('click', (e) => { if (e.target.closest('a[href^="sms:"],a[href^="tel:"]')) e.preventDefault(); }));
-  await page.locator('a[href="sms:+12569964740"]').first().click();
+  await page.locator('a[href="sms:+12569964740"]').first().tap();
   await page.evaluate(() => document.querySelector('a[href^="tel:"]').click());
   const events = await page.evaluate(() => window.dataLayer.filter((a) => a[0] === 'event').map((a) => a[1]));
   assert.deepEqual(events.sort(), ['click_to_call', 'click_to_text', 'generate_lead']);
@@ -168,7 +171,7 @@ test('must 4: a tagged Tree Work visit keeps its campaign through GET A FREE EST
   const f2 = c.page.locator('main form').first();
   await f2.locator('input[type="tel"]').fill('2565550100');
   await f2.locator('textarea').fill('test');
-  await f2.locator('button').last().click();
+  await f2.locator('button').last().tap();
   await c.page.waitForFunction(() => document.querySelector('[data-lead-status]')?.textContent.startsWith('Got it'));
   assert.equal(plain[0].page_url, base + '/contact');
   await c.ctx.close();
