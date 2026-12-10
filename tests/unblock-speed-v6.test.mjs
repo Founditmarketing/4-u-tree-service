@@ -45,7 +45,7 @@ test('all 22 prerendered pages use the current stylesheet, non-blocking fonts an
   for (const route of Object.keys(pages)) {
     const html = staticHtml(route);
     assert.ok(html.includes(`<style data-site-css="v14">${css}</style>`), route + ' inlined v14 css');
-    assert.ok(html.includes('src="/assets/index-v14.js"'), route + ' index-v14.js');
+    assert.ok(html.includes('src="/assets/index-v15.js"'), route + ' index-v15.js');
     assert.ok(html.includes('rel="modulepreload" href="/assets/areas-v5.js"'), route + ' modulepreload');
     assert.ok(html.includes('rel="preconnect" href="https://fonts.gstatic.com"'), route + ' preconnect');
     assert.ok(html.includes('media="print" onload="this.media=\'all\'"'), route + ' async fonts');
