@@ -148,3 +148,75 @@ test('plain trade words: no arsenal, tactical property, em dashes, or en dashes 
     assert.doesNotMatch(text, /\u2014|\u2013/, rel);
   }
 });
+
+test('/contact top-aligns map card on 1440x900 so both map controls sit above y=900 on first paint', async () => {
+  const { page, ctx } = await newViewport(1440, 900);
+  try {
+    await visit(page, '/contact', 600);
+    const metrics = await page.evaluate(() => {
+      const nav = document.querySelector('nav').getBoundingClientRect();
+      const box = document.querySelector('.contact-map-box').getBoundingClientRect();
+      const badge = document.querySelector('.contact-map-badge').getBoundingClientRect();
+      const facade = document.querySelector('.contact-map-facade');
+      const btn = document.querySelector('.contact-map-btn').getBoundingClientRect();
+      const link = document.querySelector('.contact-map-link').getBoundingClientRect();
+      return {
+        justifyContent: getComputedStyle(facade).justifyContent,
+        topOffset: Math.round(badge.top - box.top),
+        navBottom: Math.round(nav.bottom),
+        btnTop: Math.round(btn.top),
+        btnBottom: Math.round(btn.bottom),
+        linkTop: Math.round(link.top),
+        linkBottom: Math.round(link.bottom),
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    assert.equal(metrics.overflow, 0, '1440 no overflow');
+    assert.notEqual(metrics.justifyContent, 'center', `expected top alignment: ${JSON.stringify(metrics)}`);
+    assert.ok(metrics.topOffset <= 60, `badge should sit near top of map box (got ${metrics.topOffset}px): ${JSON.stringify(metrics)}`);
+    assert.ok(metrics.btnTop >= metrics.navBottom && metrics.btnBottom <= 900, `Load button above y=900: ${JSON.stringify(metrics)}`);
+    assert.ok(metrics.linkTop >= metrics.navBottom && metrics.linkBottom <= 900, `Maps link above y=900: ${JSON.stringify(metrics)}`);
+  } finally { await ctx.close(); }
+});
+
+test('both quote forms (Home #quote and /contact) offer Crane Tree Removal, Stump Grinding, and Winter Storm Removal', async () => {
+  const required = [
+    ['crane-tree-removal', 'Crane Tree Removal'],
+    ['stump-grinding', 'Stump Grinding'],
+    ['winter-storm-tree-removal', 'Winter Storm Removal'],
+  ];
+  for (const route of ['/', '/contact']) {
+    const htmlFile = route === '/' ? 'index.html' : 'contact/index.html';
+    const html = fs.readFileSync(path.join(pub, htmlFile), 'utf8');
+    for (const [val, label] of required) {
+      assert.ok(html.includes(`value="${val}"`) && html.includes(label), `${route} static HTML missing ${val}`);
+    }
+    const { page, ctx } = await newViewport(1440, 900);
+    try {
+      const leads = [];
+      await page.route('**/api/lead', async (r) => {
+        leads.push(JSON.parse(r.request().postData() || 'null'));
+        await r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+      });
+      await visit(page, route, 600);
+      const opts = await page.evaluate(() =>
+        [...document.querySelectorAll('main form select option')].map((o) => [o.value, o.textContent.trim()])
+      );
+      const values = opts.map(([v]) => v);
+      assert.equal(new Set(values).size, values.length, `${route}: no duplicate select values`);
+      for (const [val, label] of required) {
+        assert.ok(opts.some(([v, t]) => v === val && t === label), `${route}: missing option ${val}/${label} in ${JSON.stringify(opts)}`);
+      }
+      if (route === '/contact') {
+        const form = page.locator('main form').first();
+        await form.locator('select').selectOption('winter-storm-tree-removal');
+        await form.locator('input[type="tel"]').fill('2565550100');
+        await form.locator('textarea').fill('Leaning oak over roof');
+        await form.locator('button[type="submit"], button').last().click();
+        await page.waitForFunction(() => document.querySelector('[data-lead-status]')?.textContent.startsWith('Got it'));
+        assert.equal(leads.length, 1);
+        assert.equal(leads[0].fields.service, 'Winter Storm Removal');
+      }
+    } finally { await ctx.close(); }
+  }
+});

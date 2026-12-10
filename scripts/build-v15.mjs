@@ -242,6 +242,15 @@ app = replaceOnce(
 const oldMapBlock = `y.jsxs("div",{className:"flex-1 min-h-[400px] relative border border-brand-border bg-brand-elevated group overflow-hidden",children:[y.jsx("iframe",{src:"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105214.39704281789!2d-85.79444391969371!3d34.43425941916327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88600d831518e19b%3A0x6d90d8a571f3088b!2sFort%20Payne%2C%20AL!5e0!3m2!1sen!2sus!4v1713374400000!5m2!1sen!2sus",width:"100%",height:"100%",style:{border:0},allowFullScreen:!0,loading:"lazy",referrerPolicy:"no-referrer-when-downgrade",className:"grayscale opacity-60 contrast-125 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000"}),y.jsx("div",{className:"absolute top-4 left-4 pointer-events-none",children:y.jsx("div",{className:"bg-brand-black/80 backdrop-blur-md border border-brand-border p-4 skew-x-[-12deg]",children:y.jsxs("div",{className:"skew-x-[12deg] flex items-center gap-3",children:[y.jsx("div",{className:"w-2 h-2 bg-brand-red animate-pulse rounded-full"}),y.jsx("span",{className:"text-[10px] text-white font-black uppercase tracking-widest",children:placeNames(y,"HQ: Fort Payne, AL")})]})})})]})`;
 app = replaceOnce(app, oldMapBlock, 'y.jsx(ContactMap,{React:j,jsx:y})');
 
+// Include the 3 newer tree services (Crane Tree Removal, Stump Grinding, Winter Storm Removal)
+// in BOTH quote form <select> dropdowns (Home #quote and /contact).
+const oldSelectOpts = 'children:"Select Specialist Service"}),Zi.map(n=>y.jsx("option",{value:n.id,children:n.title},n.id)),y.jsx("option",{value:"other",children:"Other / Custom Request"})';
+const newSelectOpts = 'children:"Select Specialist Service"}),menuServices(Zi).map(n=>y.jsx("option",{value:n.id,children:n.title},n.id)),y.jsx("option",{value:"other",children:"Other / Custom Request"})';
+if (app.split(oldSelectOpts).length - 1 !== 2) {
+  throw new Error(`Expected 2 quote form select blocks (got ${app.split(oldSelectOpts).length - 1})`);
+}
+app = app.replaceAll(oldSelectOpts, newSelectOpts);
+
 for (const bad of [
   'gen-', 'patios.webp', '\u2014', '\u2013', 'MASTERING', '20+', '500+', 'Louisiana', 'Parish',
   'Southeast', '& Beyond', '000-0000', '4utree.com', '-mile radius', 'Northwest Georgia',
@@ -413,7 +422,7 @@ html {
 .contact-map-facade {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1rem;
   width: 100%;
   padding: clamp(1.5rem, 4vw, 2.5rem);
