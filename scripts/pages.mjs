@@ -58,6 +58,11 @@ export const pages = {
     description: 'Stumps ground down below the grass so the yard is ready to mow. With a tree removal or by themselves. Fort Payne and NE Alabama. 256-996-4740.',
     business: homeBusiness,
   },
+  '/services/winter-storm-tree-removal': {
+    title: 'Winter & Ice Storm Tree Removal | 4-U Tree Service',
+    description: 'Dormant winter removals and 24/7 ice storm tree cleanup in Fort Payne, Mentone, Scottsboro and NE Alabama. Licensed and insured. Call 256-996-4740.',
+    business: homeBusiness,
+  },
   ...areaPages,
   '/services/land-clearing': svc('Land Clearing', 'Large scale vegetation management and site preparation.'),
   '/services/bush-hogging': svc('Bush Hogging', 'Brush and pasture maintenance for large properties, fields and right-of-ways.'),

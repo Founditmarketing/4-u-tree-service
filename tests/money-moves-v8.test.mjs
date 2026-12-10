@@ -74,7 +74,7 @@ const onFirstScreen = (page, selector) => page.evaluate((sel) => {
 }, selector);
 
 test('every service and town page has GET A FREE ESTIMATE and the call button on the first phone screen, 390x844', async () => {
-  assert.equal(heroRoutes.length, 18); // 10 service pages + 8 town pages
+  assert.equal(heroRoutes.length, 19); // 11 service pages + 8 town pages
   for (const route of heroRoutes) {
     const { page, ctx } = await open(route, 390);
     assert.equal(await onFirstScreen(page, 'section .hero-cta a[href="/contact"]'), 'ok', route + ' estimate');

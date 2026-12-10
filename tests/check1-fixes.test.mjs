@@ -146,6 +146,7 @@ test('must 4: a tagged Tree Work visit keeps its campaign through GET A FREE EST
   const { page, ctx } = await open('/services/tree-work?utm_source=google&utm_medium=cpc&utm_campaign=launch_test&gclid=launch_test_click', 390, { leads });
   await page.locator('main a[href="/contact"].corner-cut').first().tap();
   await page.waitForURL(base + '/contact');
+  await page.getByRole('button', { name: /Send Mission Request/i }).waitFor();
   const form = page.locator('main form').first();
   await form.locator('input[type="text"]').first().fill('Launch Test - Ignore');
   await form.locator('input[type="tel"]').fill('2565550100');
