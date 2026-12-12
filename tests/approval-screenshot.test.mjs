@@ -13,6 +13,20 @@ test('approval capture admits the public embed and map image', () => {
   assert.equal(allowApprovalRequest(request('https://www.4utreeservicellc.com/api/lead', 'POST')), false);
 });
 
+test('every approval view detects a visible map even when the row has another subject', async () => {
+  const { page, ctx } = await newViewport(390);
+  const dir = await mkdtemp(path.join(os.tmpdir(), '4u-approval-'));
+  try {
+    await page.route('**/maps/embed*', route => route.fulfill({
+      contentType: 'text/html', body: '<canvas width=300 height=300></canvas>',
+    }));
+    await page.setContent('<meta name="viewport" content="width=device-width, initial-scale=1"><iframe style="width:300px;height:300px" src="https://www.google.com/maps/embed"></iframe>');
+    const file = path.join(dir, 'other-view.png');
+    await assert.rejects(captureApprovalScreenshot(page, file, { timeout: 750 }), /did not paint/);
+    await assert.rejects(readFile(file), { code: 'ENOENT' });
+  } finally { await ctx.close(); }
+});
+
 test('a decoded blank map cannot replace a shot; a painted map can', async () => {
   const { page, ctx } = await newViewport(390);
   const dir = await mkdtemp(path.join(os.tmpdir(), '4u-approval-'));

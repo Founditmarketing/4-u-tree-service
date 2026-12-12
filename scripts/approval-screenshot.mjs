@@ -51,12 +51,52 @@ export async function captureApprovalScreenshot(page, destination, { map, timeou
     return !inView || (image.complete && image.naturalWidth > 0);
   }), null, { timeout });
 
-  if (!map) {
+  const visible = [];
+  // The designated comparison must contain its map. Also check maps that
+  // happen to enter the viewport while framing a different approval subject.
+  if (map) {
+    await map.waitFor({ state: 'visible', timeout });
+    const box = await map.boundingBox();
+    if (!box || box.x < 0 || box.y < 0 || box.x + box.width > viewport.width + 1 ||
+        box.y + box.height > viewport.height + 1) throw new Error('Frame the entire map for comparison');
+  }
+  const embeds = page.locator('iframe[src*="/maps/embed"]');
+  const locators = await embeds.all();
+  if (map && locators.length === 0) locators.push(map);
+  for (const locator of locators) {
+    const rect = await locator.boundingBox();
+    if (!rect) continue;
+    const x = Math.max(0, rect.x), y = Math.max(0, rect.y);
+    const box = { x, y, width: Math.min(viewport.width, rect.x + rect.width) - x,
+      height: Math.min(viewport.height, rect.y + rect.height) - y };
+    if (box.width < 128 || box.height < 128) continue;
+    visible.push({ locator, box });
+  }
+  if (map && visible.length === 0) throw new Error('Map outside the approval viewport');
+  for (const { locator } of visible) await waitForMap(locator, timeout);
+  if (!visible.length) {
     await page.screenshot({ path: destination, scale: 'css' });
     return;
   }
 
-  const frame = await (await map.elementHandle({ timeout })).contentFrame();
+  const deadline = Date.now() + timeout;
+  do {
+    const png = await page.screenshot({ scale: 'css' });
+    const samples = [];
+    for (const { box } of visible) {
+      samples.push({ box, detailedPatches: await mapDetail(page, png, box), sampledPatches: 9 });
+    }
+    if (samples.every(sample => sample.detailedPatches >= 6)) {
+      await writeFile(destination, png);
+      return samples.length === 1 ? samples[0] : { maps: samples };
+    }
+    await page.waitForTimeout(200);
+  } while (Date.now() < deadline);
+  throw new Error('Map tiles did not paint across the captured map');
+}
+
+async function waitForMap(locator, timeout) {
+  const frame = await (await locator.elementHandle({ timeout })).contentFrame();
   if (!frame) throw new Error('Missing embedded map document');
   await frame.waitForFunction(() => {
     if (/unusual traffic|verify you are human|not a robot/i.test(document.body?.innerText || ''))
@@ -68,20 +108,4 @@ export async function captureApprovalScreenshot(page, destination, { map, timeou
     }) || [...document.querySelectorAll('canvas')].some(c => c.width >= 256 && c.height >= 256);
   }, null, { timeout });
 
-  const deadline = Date.now() + timeout;
-  do {
-    const box = await map.boundingBox();
-    if (!box || box.width < 128 || box.height < 128 || box.x < 0 || box.y < 0 ||
-        box.x + box.width > viewport.width + 1 || box.y + box.height > viewport.height + 1) {
-      throw new Error('The map must be framed within the approval viewport');
-    }
-    const png = await page.screenshot({ scale: 'css' });
-    const detailedPatches = await mapDetail(page, png, box);
-    if (detailedPatches >= 6) {
-      await writeFile(destination, png);
-      return { box, detailedPatches, sampledPatches: 9 };
-    }
-    await page.waitForTimeout(200);
-  } while (Date.now() < deadline);
-  throw new Error('Map tiles did not paint across the captured map');
 }
