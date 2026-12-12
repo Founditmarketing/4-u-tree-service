@@ -1,29 +1,7 @@
 // Every public route with its own title and description (written from that page's content).
 // public/sitemap.xml lists the same routes.
 export const SITE = 'https://www.4utreeservicellc.com';
-const serviceBusiness = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "4-U Tree Service LLC",
-  "url": "https://4utreeservicellc.com",
-  "telephone": "256-996-4740",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Fort Payne",
-    "addressRegion": "Alabama",
-    "addressCountry": "US",
-    "streetAddress": "508 Glenn Boulevard Southwest",
-    "postalCode": "35967"
-  },
-  "areaServed": [
-    {
-      "@type": "Place",
-      "name": "Fort Payne"
-    }
-  ]
-};
 const svc = (name, blurb) => ({
-  business: serviceBusiness,
   title: `${name} in Fort Payne, AL | 4-U Tree Service LLC`,
   description: `${blurb} 4-U Tree Service LLC is licensed and insured in Fort Payne, AL, serving DeKalb, Jackson and Cherokee counties. Call 256-996-4740.`,
 });
@@ -94,12 +72,10 @@ export const pages = {
   '/services/storm-relief': svc('24/7 Storm Relief', 'Emergency response for post-storm recovery: trees removed from structures and access paths cleared.'),
   '/services/hardscaping': svc('Hardscaping', 'Custom driveways, patios, retaining walls and structural land features.'),
   '/gallery': {
-    business: serviceBusiness,
     title: 'Project Gallery | 4-U Tree Service LLC, Fort Payne, AL',
     description: 'Photos of tree removals, land clearing and property work by 4-U Tree Service LLC across Northeast Alabama.',
   },
   '/contact': {
-    business: serviceBusiness,
     title: 'Contact 4-U Tree Service LLC | Free Estimate in Fort Payne, AL',
     description: 'Request a free estimate from 4-U Tree Service LLC in Fort Payne, AL, serving DeKalb, Jackson and Cherokee counties and Trenton, GA. Call 256-996-4740.',
   },
