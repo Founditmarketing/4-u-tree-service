@@ -102,8 +102,10 @@ test('/contact loads zero Google Maps network requests until clicked, then mount
       assert.equal(await page.locator('iframe[src*="google.com/maps"]').count(), 0, `${width}: no eager iframe`);
       const loadBtn = page.getByRole('button', { name: 'Load Interactive Map' });
       await loadBtn.waitFor();
+      const mapResponse = page.waitForResponse(/google\.com\/maps/);
       await loadBtn[width === 390 ? 'tap' : 'click']();
       await page.locator('iframe[src*="google.com/maps"]').waitFor();
+      await mapResponse;
       assert.ok(mapHits.length >= 1, `${width}: clicking Load Interactive Map requests the embed`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${width}: no overflow`);
     } finally { await ctx.close(); }
@@ -142,7 +144,7 @@ test('/404 fills the desktop viewport without massive blank bands and provides C
 });
 
 test('plain trade words: no arsenal, tactical property, em dashes, or en dashes in active assets', () => {
-  for (const rel of ['assets/index-v15.js', 'assets/areas-v6.js', 'services/heavy-equipment/index.html', 'services/winter-storm-tree-removal/index.html']) {
+  for (const rel of ['assets/index-v17.js', 'assets/areas-v7.js', 'services/heavy-equipment/index.html', 'services/winter-storm-tree-removal/index.html']) {
     const text = fs.readFileSync(path.join(pub, rel), 'utf8');
     assert.doesNotMatch(text, /arsenal|tactical property/i, rel);
     assert.doesNotMatch(text, /\u2014|\u2013/, rel);
@@ -179,9 +181,9 @@ test('/contact top-aligns map card on 1440x900 so both map controls sit above y=
   } finally { await ctx.close(); }
 });
 
-test('both quote forms (Home #quote and /contact) offer Crane Tree Removal, Stump Grinding, and Winter Storm Removal', async () => {
+test('both quote forms (Home #quote and /contact) offer Crane-Assisted Tree Removal, Stump Grinding, and Winter Storm Removal', async () => {
   const required = [
-    ['crane-tree-removal', 'Crane Tree Removal'],
+    ['crane-tree-removal', 'Crane-Assisted Tree Removal'],
     ['stump-grinding', 'Stump Grinding'],
     ['winter-storm-tree-removal', 'Winter Storm Removal'],
   ];

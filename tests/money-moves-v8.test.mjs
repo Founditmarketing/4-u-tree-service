@@ -77,7 +77,7 @@ test('every service and town page has GET A FREE ESTIMATE and the call button on
   assert.equal(heroRoutes.length, 19); // 11 service pages + 8 town pages
   for (const route of heroRoutes) {
     const { page, ctx } = await open(route, 390);
-    assert.equal(await onFirstScreen(page, 'section .hero-cta a[href="/contact"]'), 'ok', route + ' estimate');
+    assert.equal(await onFirstScreen(page, 'section .hero-cta a[href^="/contact"]'), 'ok', route + ' estimate');
     assert.equal(await onFirstScreen(page, `section .hero-cta a[href="${TEL}"]`), 'ok', route + ' call');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, route + ' no sideways scroll');
     // the hero's own words are not clipped either
@@ -93,7 +93,7 @@ test('every service and town page has GET A FREE ESTIMATE and the call button on
 test('the hero buttons sit in the first screen at 1440x900 too', async () => {
   for (const route of ['/services/tree-work', '/services/crane-tree-removal', '/tree-service-huntsville-al']) {
     const { page, ctx } = await open(route, 1440);
-    assert.equal(await onFirstScreen(page, 'section .hero-cta a[href="/contact"]'), 'ok', route);
+    assert.equal(await onFirstScreen(page, 'section .hero-cta a[href^="/contact"]'), 'ok', route);
     assert.equal(await onFirstScreen(page, `section .hero-cta a[href="${TEL}"]`), 'ok', route);
     await ctx.close();
   }

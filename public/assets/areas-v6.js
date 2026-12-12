@@ -45,8 +45,8 @@ export const areas = [
   area('gurley-al', 'Gurley', {
     img: '/treework2.webp',
     secondaryImg: '/treework5.webp',
-    desc: 'Tree removal, crane removals, storm cleanup and land clearing in Gurley and eastern Madison County from the licensed and insured 4-U Tree Service crew.',
-    local: 'Gurley is in eastern Madison County along US-72, where the valley meets the wooded ridges east of Huntsville. We take on larger removals there, including trees that need a crane or a bucket truck, along with storm cleanup and land clearing on rural tracts.',
+    desc: 'Tree removal, storm cleanup and land clearing in Gurley and eastern Madison County from the licensed and insured 4-U Tree Service crew.',
+    local: 'Gurley is in eastern Madison County along US-72, where the valley meets the wooded ridges east of Huntsville. We take on larger removals there, including trees that need a bucket truck, along with storm cleanup and land clearing on rural tracts.',
   }),
   area('trenton-ga', 'Trenton, GA', {
     img: '/treework.webp',
@@ -57,9 +57,9 @@ export const areas = [
   area('huntsville-al', 'Huntsville', {
     img: '/treework3.webp',
     secondaryImg: '/treework4.webp',
-    desc: 'Big tree removals, crane work and land clearing in south and east Huntsville from 4-U Tree Service LLC, a licensed and insured crew based in Fort Payne.',
-    local: 'Huntsville is about 50 miles from our Fort Payne shop, so we focus on the jobs worth the drive: large and hazardous removals, crane removals and land clearing, mostly on the south and east side of the city toward Gurley. Call to tell us about the job and we will let you know when the crew can be there.',
-    estimate: `Call ${PHONE} or use the form below for a free estimate. Tell us the address or ZIP code in Huntsville, the size of the tree or the area to be cleared, and what is nearby (house, power lines, fence). Photos help us plan a crane or bucket truck job.`,
+    desc: 'Big tree removals and land clearing in south and east Huntsville from 4-U Tree Service LLC, a licensed and insured crew based in Fort Payne.',
+    local: 'Huntsville is about 50 miles from our Fort Payne shop, so we focus on the jobs worth the drive: large and hazardous removals and land clearing, mostly on the south and east side of the city toward Gurley. Call to tell us about the job and we will let you know when the crew can be there.',
+    estimate: `Call ${PHONE} or use the form below for a free estimate. Tell us the address or ZIP code in Huntsville, the size of the tree or the area to be cleared, and what is nearby (house, power lines, fence). Photos help us see where a bucket truck can reach.`,
   }),
 ];
 
@@ -70,11 +70,11 @@ const services = [
   {
     title: 'Tree removal and trimming',
     path: '/services/tree-work',
-    text: 'If a limb hangs over your house, tell us whether you want the limb trimmed or the whole tree assessed for removal. We prune trees, identify hazardous trees and take trees down. For a removal, the crew can use rigging, a bucket truck or a crane. If the branches also need to be chipped, include that in your request.',
+    text: 'If a limb hangs over your house, tell us whether you want the limb trimmed or the whole tree assessed for removal. We prune trees, identify hazardous trees and take trees down. For a removal, we can use rigging or a bucket truck. We bring in a crane when the job calls for one. If the branches also need to be chipped, include that in your request.',
   },
   {
     title: 'Stump grinding',
-    path: '/services/stump-grinding',
+    path: '/services/tree-work',
     text: 'You can ask for stump grinding with a tree removal or request an estimate for a stump that is already in the yard. Tell us where the stump sits and whether there are others you want ground. If the tree is still standing, mention that you want the stump included when we look at the tree.',
   },
   {
@@ -94,7 +94,7 @@ const services = [
   },
   {
     title: 'Winter is a good time for big removals',
-    path: '/services/winter-storm-tree-removal',
+    path: '/services/tree-work',
     text: 'Late fall through February, hardwoods are dormant and bare. Without leaves the crew can see the structure of the tree, rigging is lighter and lawns and gardens take less damage. It is also when ice and wind on the mountains bring down weak limbs, so it is a good time to have a hazardous tree looked at before the next storm.',
   },
 ];
@@ -131,7 +131,7 @@ export function serviceDetails(jsx, motion, place) {
 }
 
 export function placeNames(jsx, text) {
-  return text.split(/(4-U Tree Service(?: LLC)?|Fort Payne, (?:Alabama|AL)|Trenton, (?:Georgia|GA)|Dade County(?:, Georgia)?|(?:Cherokee|DeKalb|Jackson|Madison) County|(?:Lookout|Sand) Mountain|Weiss Lake|Lake Guntersville|(?:Northeast|NE) Alabama|508 Glenn Blvd SW|Fort Payne|256-996-4740|I-59|US-(?:11|72))/g)
+  return text.split(/(4-U Tree Service(?: LLC)?|Fort Payne, (?:Alabama|AL)|Trenton, (?:Georgia|GA)|Dade County(?:, Georgia)?|(?:Cherokee|DeKalb|Jackson|Madison) County|(?:Lookout|Sand) Mountain|Weiss Lake|Lake Guntersville|(?:Northeast|NE) Alabama|Fort Payne|256-996-4740|I-59|US-(?:11|72))/g)
     .map((part, index) => index % 2 ? jsx.jsx('span', {className:'place-name', children:part}, index) : part);
 }
 
@@ -216,7 +216,7 @@ const WHERE = 'Fort Payne, Rainsville, Mentone, Collinsville, Scottsboro, Leesbu
 export const extraServices = [
   {
     id: 'crane-tree-removal',
-    title: 'Crane Tree Removal',
+    title: 'Crane-Assisted Tree Removal',
     img: '/treework4.webp',
     alt: '4-U climber taking down a tree above a roof',
     secondaryImg: '',
@@ -225,9 +225,9 @@ export const extraServices = [
     estimateHead: 'GET A FREE ESTIMATE',
     estimate: `Call ${PHONE} or use the form below. Tell us what the tree is near and where a truck can park.`,
     sections: {
-      intro: 'Some trees are too big, too close to the house, or too far from the road to drop. Those come down in pieces. Our climbers cut each section, and the crew lowers it on ropes or lifts it clear with a bucket truck or a crane instead of dropping it near the roof.',
+      intro: 'Some trees are too big, too close to the house, or too far from the road to drop. Those come down in pieces. Our climbers cut each section, and the crew lowers it on ropes or uses a bucket truck to keep it clear of the roof. We bring in a crane when the job calls for one.',
       parts: [
-        ['When a crane is the right call', "A big oak or pine leaning over the house. A tree with nowhere to fall. A backyard a truck can't get into. When we look at the tree, we tell you whether it needs a crane, a bucket truck or just rigging, and you get the price for that."],
+        ['How we size up the job', "A big oak or pine leaning over the house. A tree with nowhere to fall. A backyard a truck can't get into. When we look at the tree, we explain how we plan to take it down and give you the price."],
         ['What the job looks like', 'We walk the property with you first: what is under the tree, where the power lines run, where a truck can get in. On the day, the crew sets up, takes the tree down in sections, cleans up the limbs and hauls off the wood. Want the stump ground too? Ask when we give you the estimate, and the crew will confirm when they can grind it.'],
         ['Winter is a good time for it', 'With the leaves off, the tree is lighter to rig and we can see its structure. The ground is usually firmer than in spring.'],
         ['Where we work', `${WHERE}, plus the rest of DeKalb, Jackson and Cherokee counties.`],
@@ -253,26 +253,6 @@ export const extraServices = [
       ],
     },
   },
-  {
-    id: 'winter-storm-tree-removal',
-    title: 'Winter Storm Removal',
-    img: '/2472.webp',
-    alt: '4-U crew at an uprooted tree after a storm',
-    secondaryImg: '',
-    desc: 'Dormant winter tree removals and 24/7 ice storm cleanup in Fort Payne and Northeast Alabama.',
-    features: [],
-    estimateHead: 'GET A FREE ESTIMATE',
-    estimate: `Call ${PHONE} or use the form below. Tell us where the tree sits and whether a roof, driveway or power line is underneath.`,
-    sections: {
-      intro: 'Winter is a strong time for big tree removals and hazard work across Fort Payne and Northeast Alabama. With the leaves off, dead limbs, cracked trunks and leaning trees show up clearly, and trees are lighter to rig before ice and wind hit.',
-      parts: [
-        ['Why winter works for big removals', 'From late fall through February, hardwoods are dormant and bare. Our climbers can see the structure of the tree, rigging sections down is lighter, and firmer winter ground helps protect yards while we work.'],
-        ['Ice and wind on the ridges', 'Winter storms on Lookout Mountain and Sand Mountain bring heavy limbs and whole trees down fast, including cabins, homes and lake lots. Taking down a leaning oak or pine before the next ice storm prevents bigger damage.'],
-        ['24/7 storm cleanup and tarping', `When a storm puts a tree on your house or across the driveway, call ${PHONE} day or night. Our crew takes the tree off the structure, clears the drive, tarps the damage and helps with the insurance paperwork.`],
-        ['Where we work', `${WHERE}, plus the rest of DeKalb, Jackson and Cherokee counties.`],
-      ],
-    },
-  },
 ];
 
 // Services menu order: Tree Work, then the two new pages, then the rest.
@@ -289,7 +269,7 @@ export function pageSections(jsx, motion, page) {
   return jsx.jsxs('div', {
     className: 'space-y-12',
     children: [
-      jsx.jsx(motion.p, { ...reveal, className: 'text-gray-300 text-xl font-medium leading-relaxed', children: placeNames(jsx, page.sections.intro) }, 'intro'),
+      jsx.jsx(motion.p, { ...reveal, className: 'text-gray-300 text-xl font-medium leading-relaxed', children: page.sections.intro }, 'intro'),
       ...page.sections.parts.map(([title, text]) => jsx.jsxs(motion.section, {
         ...reveal,
         children: [jsx.jsx('h2', { className: h2, children: title }), jsx.jsx('p', { className: body, children: linkPhone(jsx, text) })],
@@ -309,7 +289,7 @@ export function serviceLinks(jsx, links) {
 // Questions block on the home page, above the footer (02-google-profile.md, word for word).
 const FAQ = [
   ['Do you give free estimates?', `Yes. Call ${PHONE} or send the form on our website and we will come look at the tree.`],
-  ['Can you take down a tree that is hanging over my house?', 'Yes. Our climbers rig it down in sections, and for the big ones the crew can bring a bucket truck or a crane.'],
+  ['Can you take down a tree that is hanging over my house?', 'Yes. Our climbers rig it down in sections. For bigger trees, we can use a bucket truck or bring in a crane if needed.'],
   ['Do you handle storm damage?', `Yes. Call ${PHONE}. We take trees off houses and driveways, tarp damage and help with the insurance paperwork.`],
   ['Do you grind stumps?', 'Yes, with a removal or by themselves.'],
   ['What towns do you work in?', `${WHERE}, plus the rest of DeKalb, Jackson and Cherokee counties.`],
@@ -349,41 +329,12 @@ export function textUs(jsx) {
 
 // Unknown addresses: the site's header and footer stay, the page says it moved.
 export function NotFound({ jsx }) {
-  const quick = [
-    ['/services/tree-work', 'Tree Removal & Trimming', 'Big and dangerous trees taken down and hauled off.'],
-    ['/services/crane-tree-removal', 'Crane Tree Removal', 'Trees over roofs or tight yards lifted in sections.'],
-    ['/services/stump-grinding', 'Stump Grinding', 'Stumps ground below grass level, with a removal or alone.'],
-    ['/services/winter-storm-tree-removal', 'Winter Storm Removal', 'Dormant winter removals and 24/7 storm cleanup.'],
-  ];
   return jsx.jsx('div', {
     className: 'nf',
     children: jsx.jsxs('div', {
       className: 'nf-inner',
       children: [
-        jsx.jsx('p', { className: 'nf-eyebrow', children: placeNames(jsx, '4-U Tree Service LLC, Fort Payne, AL') }),
         jsx.jsx('h1', { className: 'nf-head', children: 'That page moved.' }),
-        jsx.jsx('p', {
-          className: 'nf-copy',
-          children: linkPhone(jsx, `Need a tree taken down, a stump ground or storm cleanup? Call ${PHONE} or pick a page below.`),
-        }),
-        jsx.jsxs('div', {
-          className: 'nf-cta',
-          children: [
-            jsx.jsx('a', { href: '/contact', className: 'cta-est', children: 'Get a Free Estimate' }),
-            jsx.jsx('a', { href: 'tel:' + PHONE, className: 'cta-call', children: 'Call ' + PHONE }),
-          ],
-        }),
-        jsx.jsx('div', {
-          className: 'nf-grid',
-          children: quick.map(([href, label, blurb]) => jsx.jsxs('a', {
-            href,
-            className: 'nf-card',
-            children: [
-              jsx.jsx('strong', { children: label }),
-              jsx.jsx('span', { children: blurb }),
-            ],
-          }, href)),
-        }),
         jsx.jsxs('p', {
           className: 'nf-links',
           children: [
@@ -394,59 +345,5 @@ export function NotFound({ jsx }) {
         }),
       ],
     }),
-  });
-}
-
-const MAP_EMBED = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105214.39704281789!2d-85.79444391969371!3d34.43425941916327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88600d831518e19b%3A0x6d90d8a571f3088b!2sFort%20Payne%2C%20AL!5e0!3m2!1sen!2sus!4v1713374400000!5m2!1sen!2sus';
-const MAPS_URL = 'https://maps.google.com/?cid=2893779262174461435';
-
-export function ContactMap({ React, jsx }) {
-  const [loaded, setLoaded] = React.useState(false);
-  return jsx.jsx('div', {
-    className: 'flex-1 min-h-[340px] relative border border-brand-border bg-brand-elevated group overflow-hidden contact-map-box',
-    children: loaded
-      ? jsx.jsx('iframe', {
-          src: MAP_EMBED,
-          title: '4-U Tree Service LLC map in Fort Payne, AL',
-          width: '100%',
-          height: '100%',
-          style: { border: 0, minHeight: '340px' },
-          allowFullScreen: true,
-          loading: 'lazy',
-          referrerPolicy: 'no-referrer-when-downgrade',
-          className: 'w-full h-full min-h-[340px]',
-        })
-      : jsx.jsxs('div', {
-          className: 'contact-map-facade',
-          children: [
-            jsx.jsxs('div', {
-              className: 'contact-map-badge',
-              children: [
-                jsx.jsx('span', { className: 'contact-map-dot', 'aria-hidden': 'true' }),
-                jsx.jsx('span', { children: placeNames(jsx, 'HQ: Fort Payne, AL') }),
-              ],
-            }),
-            jsx.jsx('h4', { className: 'contact-map-title', children: placeNames(jsx, '508 Glenn Blvd SW, Fort Payne, AL 35967') }),
-            jsx.jsx('p', { className: 'contact-map-desc', children: placeNames(jsx, 'Based in Fort Payne, serving DeKalb, Jackson and Cherokee counties plus Huntsville and Trenton, Georgia.') }),
-            jsx.jsxs('div', {
-              className: 'contact-map-actions',
-              children: [
-                jsx.jsx('button', {
-                  type: 'button',
-                  className: 'contact-map-btn',
-                  onClick: () => setLoaded(true),
-                  children: 'Load Interactive Map',
-                }),
-                jsx.jsx('a', {
-                  href: MAPS_URL,
-                  target: '_blank',
-                  rel: 'noopener noreferrer',
-                  className: 'contact-map-link',
-                  children: 'Open in Google Maps',
-                }),
-              ],
-            }),
-          ],
-        }),
   });
 }

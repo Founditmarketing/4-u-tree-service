@@ -87,7 +87,7 @@ test('must 1: home hero headline has no overflow-hidden wrappers clipping shadow
       return { clipping, lines, overflowX: document.documentElement.scrollWidth - innerWidth };
     });
     assert.deepEqual(r.clipping, [], `/${w}x${h}: #home h1 must not have overflow-clipping line/word wrappers`);
-    assert.deepEqual(r.lines.map(l => l.word), ['TREE REMOVAL', '& CRANE WORK.', 'FORT PAYNE, ALABAMA.'], `/${w}x${h}: complete headline and one unbroken location`);
+    assert.deepEqual(r.lines.map(l => l.word), ['TREE REMOVAL', '& TRIMMING.', 'FORT PAYNE, ALABAMA.'], `/${w}x${h}: complete headline and one unbroken location`);
     for (const l of r.lines) {
       assert.ok(l.left >= 0 && l.right <= l.w + 0.5, `/${w}x${h}: "${l.word}" fits viewport (${l.left}..${l.right} of ${l.w})`);
     }

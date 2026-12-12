@@ -1,4 +1,4 @@
-// Builds public/assets/areas-v6.js, index-v15.js and index-v15.css from v14/areas-v5 (12/10/2026).
+// Builds public/assets/areas-v7.js, index-v17.js and index-v16.css from the live crane wording and credentials (12/11/2026).
 // Every earlier versioned asset stays untouched for rollback.
 // Changes:
 //   1. Plan Move 5 / Wk 5-6 missing page: /services/winter-storm-tree-removal (Winter Storm Removal),
@@ -21,8 +21,8 @@ function replaceOnce(source, before, after) {
   return source.replace(before, () => after);
 }
 
-// ---- 1. areas-v6.js ----
-let areas = read('areas-v5.js');
+// ---- 1. areas-v7.js ----
+let areas = read('areas-v6.js');
 
 // Keep 508 Glenn Blvd SW unbroken too.
 areas = replaceOnce(
@@ -47,7 +47,7 @@ areas = replaceOnce(
 areas = replaceOnce(
   areas,
   `        ['Where we work', \`\${WHERE}.\`],\n      ],\n    },\n  },\n];`,
-  `        ['Where we work', \`\${WHERE}.\`],\n      ],\n    },\n  },\n  {\n    id: 'winter-storm-tree-removal',\n    title: 'Winter Storm Removal',\n    img: '/2472.webp',\n    alt: '4-U crew at an uprooted tree after a storm',\n    secondaryImg: '',\n    desc: 'Dormant winter tree removals and 24/7 ice storm cleanup in Fort Payne and Northeast Alabama.',\n    features: [],\n    estimateHead: 'GET A FREE ESTIMATE',\n    estimate: \`Call \${PHONE} or use the form below. Tell us where the tree sits and whether a roof, driveway or power line is underneath.\`,\n    sections: {\n      intro: 'Winter is a strong time for big tree removals and hazard work across Fort Payne and Northeast Alabama. With the leaves off, dead limbs, cracked trunks and leaning trees show up clearly, and trees are lighter to rig before ice and wind hit.',\n      parts: [\n        ['Why winter works for big removals', 'From late fall through February, hardwoods are dormant and bare. Our climbers can see the structure of the tree, rigging sections down is lighter, and firmer winter ground helps protect yards while we work.'],\n        ['Ice and wind on the ridges', 'Winter storms on Lookout Mountain and Sand Mountain bring heavy limbs and whole trees down fast, including cabins, homes and lake lots. Taking down a leaning oak or pine before the next ice storm prevents bigger damage.'],\n        ['24/7 storm cleanup and tarping', \`When a storm puts a tree on your house or across the driveway, call \${PHONE} day or night. Our crew takes the tree off the structure, clears the drive, tarps the damage and helps with the insurance paperwork.\`],\n        ['Where we work', \`\${WHERE}, plus the rest of DeKalb, Jackson and Cherokee counties.\`],\n      ],\n    },\n  },\n];`,
+  `        ['Where we work', \`\${WHERE}.\`],\n      ],\n    },\n  },\n  {\n    id: 'winter-storm-tree-removal',\n    title: 'Winter Storm Removal',\n    img: '/2472.webp',\n    alt: '4-U crew at an uprooted tree after a storm',\n    secondaryImg: '',\n    desc: 'Dormant winter tree removals and 24/7 ice storm cleanup in Fort Payne and Northeast Alabama.',\n    features: [],\n    estimateHead: 'GET A FREE ESTIMATE',\n    estimate: \`Call \${PHONE} or use the form below. Tell us where the tree sits and whether a roof, driveway or power line is underneath.\`,\n    sections: {\n      intro: 'Winter is a strong time for big tree removals and hazard work across Fort Payne and Northeast Alabama. With the leaves off, dead limbs, cracked trunks and leaning trees show up clearly, and trees are lighter to rig before ice and wind hit.',\n      parts: [\n        ['Why winter works for big removals', 'From late fall through February, hardwoods are dormant and bare. Our climbers can see the structure of the tree, rigging sections down is lighter, and firmer winter ground helps protect yards while we work.'],\n        ['Ice and wind on the ridges', 'Winter storms on Lookout Mountain and Sand Mountain can bring trees down on cabins, homes and driveways. Call for an estimate on a leaning or damaged tree before the next storm.'],\n        ['24/7 storm cleanup and tarping', \`When a storm puts a tree on your house or across the driveway, call \${PHONE} day or night. Our crew takes the tree off the structure, clears the drive, tarps the damage and helps with the insurance paperwork.\`],\n        ['Where we work', \`\${WHERE}, plus the rest of DeKalb, Jackson and Cherokee counties.\`],\n      ],\n    },\n  },\n];`,
 );
 
 // Wrap pageSections intro with placeNames so Fort Payne / Northeast Alabama never split across lines.
@@ -81,7 +81,7 @@ const oldNotFound = `export function NotFound({ jsx }) {
 const newNotFound = `export function NotFound({ jsx }) {
   const quick = [
     ['/services/tree-work', 'Tree Removal & Trimming', 'Big and dangerous trees taken down and hauled off.'],
-    ['/services/crane-tree-removal', 'Crane Tree Removal', 'Trees over roofs or tight yards lifted in sections.'],
+    ['/services/crane-tree-removal', 'Crane-Assisted Tree Removal', 'Trees over roofs or tight yards lifted in sections.'],
     ['/services/stump-grinding', 'Stump Grinding', 'Stumps ground below grass level, with a removal or alone.'],
     ['/services/winter-storm-tree-removal', 'Winter Storm Removal', 'Dormant winter removals and 24/7 storm cleanup.'],
   ];
@@ -142,7 +142,6 @@ export function ContactMap({ React, jsx }) {
           height: '100%',
           style: { border: 0, minHeight: '340px' },
           allowFullScreen: true,
-          loading: 'lazy',
           referrerPolicy: 'no-referrer-when-downgrade',
           className: 'w-full h-full min-h-[340px]',
         })
@@ -182,14 +181,14 @@ export function ContactMap({ React, jsx }) {
 }`;
 
 areas = replaceOnce(areas, oldNotFound, newNotFound);
-write('areas-v6.js', areas);
+write('areas-v7.js', areas);
 
-// ---- 2. index-v15.js ----
-let app = read('index-v14.js');
+// ---- 2. index-v17.js ----
+let app = read('index-v16.js');
 app = replaceOnce(
   app,
-  'faqBlock, finLine, textUs, NotFound } from "./areas-v5.js";',
-  'faqBlock, finLine, textUs, NotFound, ContactMap } from "./areas-v6.js";',
+  'faqBlock, finLine, textUs, NotFound } from "./areas-v6.js";',
+  'faqBlock, finLine, textUs, NotFound, ContactMap } from "./areas-v7.js";',
 );
 
 // Eyebrow for the new Winter Storm Removal page.
@@ -202,13 +201,13 @@ app = replaceOnce(
 // Link Winter Storm Removal from Tree Work and 24/7 Storm Relief.
 app = replaceOnce(
   app,
-  'links:[["/services/crane-tree-removal","Crane Tree Removal"],["/services/stump-grinding","Stump Grinding"]]',
-  'links:[["/services/crane-tree-removal","Crane Tree Removal"],["/services/stump-grinding","Stump Grinding"],["/services/winter-storm-tree-removal","Winter Storm Removal"]]',
+  'links:[["/services/crane-tree-removal","Crane-Assisted Tree Removal"],["/services/stump-grinding","Stump Grinding"]]',
+  'links:[["/services/crane-tree-removal","Crane-Assisted Tree Removal"],["/services/stump-grinding","Stump Grinding"],["/services/winter-storm-tree-removal","Winter Storm Removal"]]',
 );
 app = replaceOnce(
   app,
   '{id:"storm-relief",title:"24/7 Storm Relief",img:"/2472.webp"',
-  '{id:"storm-relief",title:"24/7 Storm Relief",links:[["/services/winter-storm-tree-removal","Winter Storm Removal"],["/services/crane-tree-removal","Crane Tree Removal"]],img:"/2472.webp"',
+  '{id:"storm-relief",title:"24/7 Storm Relief",links:[["/services/winter-storm-tree-removal","Winter Storm Removal"],["/services/crane-tree-removal","Crane-Assisted Tree Removal"]],img:"/2472.webp"',
 );
 
 // Heavy Equipment and How-We-Work card 03 plain trade words (check-3 should 1).
@@ -242,7 +241,7 @@ app = replaceOnce(
 const oldMapBlock = `y.jsxs("div",{className:"flex-1 min-h-[400px] relative border border-brand-border bg-brand-elevated group overflow-hidden",children:[y.jsx("iframe",{src:"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105214.39704281789!2d-85.79444391969371!3d34.43425941916327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88600d831518e19b%3A0x6d90d8a571f3088b!2sFort%20Payne%2C%20AL!5e0!3m2!1sen!2sus!4v1713374400000!5m2!1sen!2sus",width:"100%",height:"100%",style:{border:0},allowFullScreen:!0,loading:"lazy",referrerPolicy:"no-referrer-when-downgrade",className:"grayscale opacity-60 contrast-125 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000"}),y.jsx("div",{className:"absolute top-4 left-4 pointer-events-none",children:y.jsx("div",{className:"bg-brand-black/80 backdrop-blur-md border border-brand-border p-4 skew-x-[-12deg]",children:y.jsxs("div",{className:"skew-x-[12deg] flex items-center gap-3",children:[y.jsx("div",{className:"w-2 h-2 bg-brand-red animate-pulse rounded-full"}),y.jsx("span",{className:"text-[10px] text-white font-black uppercase tracking-widest",children:placeNames(y,"HQ: Fort Payne, AL")})]})})})]})`;
 app = replaceOnce(app, oldMapBlock, 'y.jsx(ContactMap,{React:j,jsx:y})');
 
-// Include the 3 newer tree services (Crane Tree Removal, Stump Grinding, Winter Storm Removal)
+// Include the 3 newer tree services (Crane-Assisted Tree Removal, Stump Grinding, Winter Storm Removal)
 // in BOTH quote form <select> dropdowns (Home #quote and /contact).
 const oldSelectOpts = 'children:"Select Specialist Service"}),Zi.map(n=>y.jsx("option",{value:n.id,children:n.title},n.id)),y.jsx("option",{value:"other",children:"Other / Custom Request"})';
 const newSelectOpts = 'children:"Select Specialist Service"}),menuServices(Zi).map(n=>y.jsx("option",{value:n.id,children:n.title},n.id)),y.jsx("option",{value:"other",children:"Other / Custom Request"})';
@@ -261,10 +260,36 @@ for (const bad of [
   }
 }
 
-write('index-v15.js', app);
+// Service pages carry the job into the contact form. Towns use the generic estimate.
+const contactLink = 'to:area?"/contact":"/contact?service="+encodeURIComponent(i.id)';
+for (const classes of ['cta-est', 'flex items-center justify-center bg-brand-red text-white py-6']) {
+  app = replaceOnce(app, 'to:"/contact",className:"' + classes, contactLink + ',className:"' + classes);
+}
+const contactStart = app.indexOf('function KC()');
+const beforeContact = app.slice(0, contactStart);
+let contact = app.slice(contactStart);
+contact = replaceOnce(contact, 'function KC(){return', 'function KC(){const requested=new URLSearchParams(location.search).get("service");const service=menuServices(Zi).some(item=>item.id===requested)?requested:"";return');
+contact = replaceOnce(contact, 'y.jsxs("select",{className:', 'y.jsxs("select",{defaultValue:service,className:');
+contact = replaceOnce(contact, 'disabled:!0,selected:!0,children:"Select Specialist Service"', 'disabled:!0,children:"Choose a service"');
+contact = replaceOnce(contact, 'children:"Get In Touch"', 'children:"4-U Tree Service"');
+contact = replaceOnce(contact, '["DIRECT ",y.jsx("span",{className:"text-brand-red",children:"CONTACT."})]', '["FREE ",y.jsx("span",{className:"text-brand-red",children:"ESTIMATE."})]');
+contact = replaceOnce(contact, 'y.jsxs("div",{className:"grid lg:grid-cols-2 gap-20 items-start"', 'y.jsx("a",{className:"estimate-call",href:"tel:256-996-4740",children:"Call 256-996-4740"}),y.jsxs("div",{className:"grid lg:grid-cols-2 gap-20 items-start"');
+contact = replaceOnce(contact, 'className:"space-y-16"', 'className:"space-y-16 estimate-column"');
+contact = replaceOnce(contact, 'className:"bg-brand-elevated border border-brand-border p-10 md:p-12 relative"', 'className:"estimate-form-box bg-brand-elevated border border-brand-border p-10 md:p-12 relative"');
+contact = replaceOnce(contact, '"Send Mission Request"', '"Request my estimate"');
+contact = replaceOnce(contact, 'children:"Service Required"', 'children:"Service"');
+contact = replaceOnce(contact, 'placeholder:"Describe your tree management needs..."', 'placeholder:"What needs work?"');
+app = beforeContact + contact;
+// The same form also appears below the service description, on Home and in the gallery.
+app = replaceOnce(app, 'function Zd(){return', 'function Zd({service=""}){return');
+app = replaceOnce(app, 'y.jsx(Zd,{})]}):y.jsx(NotFound', 'y.jsx(Zd,{service:area?"":i.id},i.id)]}):y.jsx(NotFound');
+app = replaceOnce(app, 'y.jsxs("select",{className:', 'y.jsxs("select",{defaultValue:service,className:');
+app = replaceOnce(app, 'disabled:!0,selected:!0,children:"Select Specialist Service"', 'disabled:!0,children:"Choose a service"');
+app = replaceOnce(app, '"Submit Assessment Request"', '"Request my estimate"');
+write('index-v17.js', app);
 
-// ---- 3. index-v15.css ----
-const css = read('index-v14.css') + `
+// ---- 3. index-v16.css ----
+const css = read('index-v15.css') + `
 
 /* v15 (12/10/2026): prevent fixed header from covering scrolled links/buttons,
    balanced /404 recovery panel (fits 390x844 and 1440x900), and lightweight /contact map card. */
@@ -505,5 +530,18 @@ html {
 .contact-map-link:hover { border-color: var(--color-brand-red); color: var(--color-brand-red); }
 `;
 
-write('index-v15.css', css);
-console.log('Built areas-v6.js, index-v15.js, index-v15.css');
+const estimateCss = `
+.contact-page .mb-20 { margin-bottom: 1.25rem; }
+.estimate-call { display: inline-flex; align-items: center; min-height: 48px; color: white; font-weight: 700; margin-bottom: 1.5rem; }
+.estimate-call:hover { text-decoration: underline; }
+@media (max-width: 767px) {
+  .contact-page { padding-top: calc(var(--header-space) + 1.5rem); }
+  .contact-page .mb-20 { text-align: left; margin-bottom: 0; }
+  .contact-page h1 { font-size: clamp(2.8rem, 12vw, 4rem); }
+  .contact-page .estimate-column { display: flex; flex-direction: column; gap: 2rem; }
+  .estimate-form-box { order: -1; margin: 0; padding: 1.25rem; }
+  .estimate-form-box input, .estimate-form-box select, .estimate-form-box textarea { font-size: 1rem; }
+}
+`;
+write('index-v16.css', css + estimateCss);
+console.log('Built areas-v7.js, index-v17.js, index-v16.css');
