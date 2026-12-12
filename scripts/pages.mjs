@@ -29,9 +29,9 @@ export const areaList = [
   town('/tree-service-rainsville-al', 'Rainsville, AL', 'Tree removal, stump grinding, land clearing and bush hogging in Rainsville and on Sand Mountain. Licensed and insured. Call 256-996-4740 for a free estimate.'),
   town('/tree-service-collinsville-al', 'Collinsville, AL', 'Tree removal, trimming, stump grinding and land clearing in Collinsville, AL. Licensed and insured crew from Fort Payne. Call 256-996-4740 for a free estimate.'),
   town('/tree-service-leesburg-al', 'Leesburg, AL', 'Tree removal and trimming for homes and lake lots around Leesburg and Weiss Lake. Licensed and insured crew from Fort Payne. Call 256-996-4740.'),
-  town('/tree-service-gurley-al', 'Gurley, AL', 'Tree removal, crane removals, storm cleanup and land clearing in Gurley, AL. Licensed and insured crew from Fort Payne. Call 256-996-4740 for a free estimate.'),
+  town('/tree-service-gurley-al', 'Gurley, AL', 'Tree removal, storm cleanup and land clearing in Gurley, AL. Licensed and insured crew from Fort Payne. Call 256-996-4740 for a free estimate.'),
   town('/tree-service-trenton-ga', 'Trenton, GA', 'Tree removal, trimming and storm cleanup in Trenton and Dade County, GA, from the licensed and insured 4-U Tree Service crew. Call 256-996-4740.'),
-  town('/tree-service-huntsville-al', 'Huntsville, AL', 'Big tree removals, crane work and land clearing in south and east Huntsville from a licensed and insured Fort Payne crew. Call 256-996-4740.'),
+  town('/tree-service-huntsville-al', 'Huntsville, AL', 'Big tree removals and land clearing in south and east Huntsville from a licensed and insured Fort Payne crew. Call 256-996-4740.'),
 ];
 const areaPages = Object.fromEntries(areaList.map(({ path, ...meta }) => [path, meta]));
 export const pages = {
@@ -49,8 +49,8 @@ export const pages = {
   },
   '/services/tree-work': svc('Tree Removal & Trimming', 'Expert removal and precision trimming for trees of any size, from hazardous tree identification to stump grinding.'),
   '/services/crane-tree-removal': {
-    title: 'Crane Tree Removal in Fort Payne, AL | 4-U Tree Service',
-    description: 'Big trees over houses, taken down in sections with climbers, rigging, a bucket truck or a crane. Licensed and insured, Fort Payne. Call 256-996-4740.',
+    title: 'Crane-Assisted Tree Removal in Fort Payne, AL | 4-U Tree Service',
+    description: 'Big trees over houses come down in sections. We bring in a crane when the job calls for one. Licensed and insured, Fort Payne. Call 256-996-4740.',
     business: homeBusiness,
   },
   '/services/stump-grinding': {
