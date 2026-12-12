@@ -144,7 +144,7 @@ test('/404 fills the desktop viewport without massive blank bands and provides C
 });
 
 test('plain trade words: no arsenal, tactical property, em dashes, or en dashes in active assets', () => {
-  for (const rel of ['assets/index-v17.js', 'assets/areas-v7.js', 'services/heavy-equipment/index.html', 'services/winter-storm-tree-removal/index.html']) {
+  for (const rel of ['assets/index-v18.js', 'assets/areas-v7.js', 'services/heavy-equipment/index.html', 'services/winter-storm-tree-removal/index.html']) {
     const text = fs.readFileSync(path.join(pub, rel), 'utf8');
     assert.doesNotMatch(text, /arsenal|tactical property/i, rel);
     assert.doesNotMatch(text, /\u2014|\u2013/, rel);
