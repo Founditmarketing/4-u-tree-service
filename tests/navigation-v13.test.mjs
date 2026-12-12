@@ -19,7 +19,7 @@ test('phone menu fills the available viewport before and after scrolling', async
       });
       assert.ok(Math.abs(size.top - size.header) <= 1 && Math.abs(size.bottom - size.height) <= 1,
         'scroll ' + offset + ': ' + JSON.stringify(size));
-      assert.equal(await panel.locator('a').count(), 23);
+      assert.equal(await panel.locator('a').count(), 24);
       const last = panel.locator('a').last();
       await last.scrollIntoViewIfNeeded();
       assert.equal(await last.evaluate(el => {

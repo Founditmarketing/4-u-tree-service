@@ -144,9 +144,11 @@ test('must 4: every page loads the campaign-keeping form and the tracker with cl
 test('must 4: a tagged Tree Work visit keeps its campaign through GET A FREE ESTIMATE; text, call and lead events fire', async () => {
   const leads = [];
   const { page, ctx } = await open('/services/tree-work?utm_source=google&utm_medium=cpc&utm_campaign=launch_test&gclid=launch_test_click', 390, { leads });
-  await page.locator('main a[href="/contact"].corner-cut').first().tap();
-  await page.waitForURL(base + '/contact');
-  const form = page.locator('main form').first();
+  await page.locator('main a[href="/contact?service=tree-work"].corner-cut').first().tap();
+  await page.waitForURL(base + '/contact?service=tree-work');
+  const form = page.locator('.contact-page form');
+  await form.getByRole('button', { name: /Request my estimate/i }).waitFor();
+  assert.equal(await form.locator('select').inputValue(), 'tree-work');
   await form.locator('input[type="text"]').first().fill('Launch Test - Ignore');
   await form.locator('input[type="tel"]').fill('2565550100');
   await form.locator('textarea').fill('test');

@@ -41,12 +41,12 @@ const staticHtml = (route) => {
 };
 
 test('all 22 prerendered pages use the current stylesheet, non-blocking fonts and modulepreload without a global treework4 preload', () => {
-  const css = fs.readFileSync(path.join(pub, 'assets/index-v15.css'), 'utf8');
+  const css = fs.readFileSync(path.join(pub, 'assets/index-v17.css'), 'utf8');
   for (const route of Object.keys(pages)) {
     const html = staticHtml(route);
-    assert.ok(html.includes(`<style data-site-css="v15">${css}</style>`), route + ' inlined v15 css');
-    assert.ok(html.includes('src="/assets/index-v16.js"'), route + ' index-v16.js');
-    assert.ok(html.includes('rel="modulepreload" href="/assets/areas-v6.js"'), route + ' modulepreload');
+    assert.ok(html.includes(`<style data-site-css="v17">${css}</style>`), route + ' inlined v17 css');
+    assert.ok(html.includes('src="/assets/index-v18.js"'), route + ' index-v18.js');
+    assert.ok(html.includes('rel="modulepreload" href="/assets/areas-v7.js"'), route + ' modulepreload');
     assert.ok(html.includes('rel="preconnect" href="https://fonts.gstatic.com"'), route + ' preconnect');
     assert.ok(html.includes('media="print" onload="this.media=\'all\'"'), route + ' async fonts');
     assert.ok(html.includes('<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?'), route + ' noscript fonts');
@@ -62,6 +62,7 @@ test('index-v7.css has no @import and retains site-v4 overrides; rollback files 
     assert.ok(css.includes(rule), 'keeps ' + rule);
   }
   for (const keep of [
+    'assets/index-v14.js', 'assets/index-v14.css', 'assets/areas-v5.js',
     'assets/index-v9.js', 'assets/index-v9.css', 'assets/site-v6.css', 'assets/index-v8.js', 'assets/index-v8.css', 'assets/site-v5.css', 'assets/index-v7.js', 'assets/index-v7.css', 'assets/index-v6.js', 'assets/index-v5.js', 'assets/index-v4.js', 'assets/index-BzGZf_mf.css', 'assets/site-v4.css',
     'treework4.webp', 'team.webp', '4ulogo.webp',
     'treework4-840.webp', 'team-840.webp', '4ulogo-260.webp',
