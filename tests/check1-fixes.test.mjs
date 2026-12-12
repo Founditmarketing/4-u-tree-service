@@ -136,8 +136,8 @@ test('must 4: every page loads the campaign-keeping form and the tracker with cl
     assert.doesNotMatch(html, /lead-form-v[123]\.js|tracking-v1\.js|tracking-meta|\[ASK/, route);
   }
   const tracker = fs.readFileSync(path.join(pub, 'tracking-v2.js'), 'utf8');
-  for (const keep of ["'click_to_call'", "'generate_lead'", "'click_to_text'", "a[href^=\"sms:\"]", 'AW-17794655169', 'G-9W2211MQZZ']) assert.ok(tracker.includes(keep), keep);
-  assert.doesNotMatch(tracker, /\[ASK|phone_conversion|fbq|META/);
+  for (const keep of ["'click_to_call'", "'generate_lead'", "'click_to_text'", "a[href^=\"sms:\"]", 'AW-17794655169', 'G-9W2211MQZZ', "'AW-17789985927'", "CALLS + '/YxtLCNGhj8sdEIfJ9qJC', { phone_conversion_number: '256-996-4740' }"]) assert.ok(tracker.includes(keep), keep);
+  assert.doesNotMatch(tracker, /\[ASK|fbq|META/);
   assert.doesNotMatch(fs.readFileSync(path.join(pub, 'lead-form-v4.js'), 'utf8'), /\[ASK|access_token|META_/);
 });
 
